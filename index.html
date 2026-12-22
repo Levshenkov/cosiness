@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosiness Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #101113;
+    --bg2: #17181b;
+    --fg: #ecebe6;
+    --muted: #8e8c86;
+    --line: #26272a;
+    --accent: #c9b38f;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { overflow-x: hidden; background: var(--bg); color: var(--fg); font-family: var(--sans); font-weight: 300; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+
+  header { position: fixed; inset: 0 0 auto 0; z-index: 10; backdrop-filter: blur(10px); background: rgba(16,17,19,.65); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 24px; }
+  .logo { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+  .logo .word { font-family: var(--sans); font-weight: 500; font-size: 24px; letter-spacing: .01em; display: flex; align-items: center; }
+  .logo .word svg { width: 15px; height: 19px; margin: 0 1px; }
+  .logo .sub { font-size: 8px; letter-spacing: .42em; color: var(--muted); margin-top: 4px; padding-left: .42em; }
+  nav { display: flex; gap: 32px; font-size: 12px; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
+  nav a:hover { color: var(--fg); }
+  .right { display: flex; align-items: center; gap: 22px; }
+  .lang { display: flex; gap: 2px; font-size: 11px; letter-spacing: .14em; }
+  .lang button { background: none; border: 0; color: var(--muted); font: inherit; letter-spacing: inherit; padding: 6px 7px; cursor: pointer; transition: color .3s; }
+  .lang button:hover { color: var(--fg); }
+  .lang button.on { color: var(--accent); }
+  .btn { display: inline-block; border: 1px solid var(--fg); padding: 12px 24px; font-size: 11px; text-transform: uppercase; letter-spacing: .18em; transition: background .3s, color .3s; white-space: nowrap; }
+  .btn:hover { background: var(--fg); color: var(--bg); }
+  .burger { display: none; width: 40px; height: 40px; background: none; border: 0; cursor: pointer; position: relative; }
+  .burger span { position: absolute; left: 9px; right: 9px; height: 1px; background: var(--fg); transition: transform .3s, top .3s; }
+  .burger span:nth-child(1) { top: 16px; }
+  .burger span:nth-child(2) { top: 23px; }
+  .menu-open .burger span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+  .menu-open .burger span:nth-child(2) { top: 20px; transform: rotate(-45deg); }
+  .mobile-menu { display: none; }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 11vh; position: relative; }
+  .hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: radial-gradient(80% 60% at 75% 30%, rgba(201,179,143,.10), transparent 70%), linear-gradient(180deg, #16171a 0%, var(--bg) 100%); }
+  .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .26em; color: var(--muted); margin-bottom: 32px; }
+  h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(46px, 7.6vw, 116px); line-height: 1.02; letter-spacing: -.01em; max-width: 12ch; }
+  h1 em { color: var(--accent); }
+  .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 60px; gap: 40px; flex-wrap: wrap; }
+  .hero-foot p { max-width: 440px; color: var(--muted); }
+
+  section { padding: 140px 0; border-top: 1px solid var(--line); }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .26em; color: var(--muted); margin-bottom: 56px; }
+  h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.1; max-width: 18ch; }
+
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .service { padding: 36px 28px 40px 0; border-bottom: 1px solid var(--line); }
+  .service + .service { padding-left: 28px; border-left: 1px solid var(--line); }
+  .service h3 { font-family: var(--serif); font-weight: 300; font-size: 30px; line-height: 1.15; margin-bottom: 16px; }
+  .service p { color: var(--muted); font-size: 15px; letter-spacing: .01em; line-height: 1.7; }
+
+  .projects { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+  .tile { position: relative; overflow: hidden; background: var(--bg2); min-height: 340px; display: flex; align-items: flex-end; padding: 26px; }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s ease, filter .6s; filter: brightness(.88); }
+  .tile:hover img { transform: scale(1.05); filter: brightness(1); }
+  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10,10,11,.75)); }
+  .tile:nth-child(1) { grid-column: span 7; min-height: 560px; }
+  .tile:nth-child(2) { grid-column: span 5; min-height: 560px; }
+  .tile:nth-child(3) { grid-column: span 5; min-height: 460px; }
+  .tile:nth-child(4) { grid-column: span 7; min-height: 460px; }
+  .tile:nth-child(5) { grid-column: span 6; min-height: 480px; }
+  .tile:nth-child(6) { grid-column: span 6; min-height: 480px; }
+  .tile .cap { position: relative; z-index: 1; display: flex; justify-content: space-between; width: 100%; align-items: baseline; gap: 16px; }
+  .tile .cap b { font-family: var(--serif); font-weight: 300; font-size: 26px; }
+  .tile .cap span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(236,235,230,.75); white-space: nowrap; }
+  .note { margin-top: 24px; font-size: 13px; color: var(--muted); }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid var(--line); }
+  .step { padding: 0 28px 8px; border-right: 1px solid var(--line); }
+  .num { font-family: var(--serif); font-size: 56px; color: var(--accent); line-height: 1; margin-bottom: 40px; }
+  .step h3 { font-weight: 300; font-size: 14px; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 14px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+  .about p { color: var(--muted); font-size: 17px; }
+  .about p + p { margin-top: 18px; }
+  .stats { display: flex; gap: 56px; margin-top: 48px; }
+  .stats b { display: block; font-family: var(--serif); font-weight: 300; font-size: 48px; color: var(--fg); line-height: 1; }
+  .stats span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+
+  .contact h2 { max-width: 14ch; margin-bottom: 56px; }
+  .links { display: flex; gap: 40px; flex-wrap: wrap; font-size: 13px; text-transform: uppercase; letter-spacing: .16em; }
+  .links a { border-bottom: 1px solid var(--line); padding-bottom: 6px; transition: border-color .3s; }
+  .links a:hover { border-color: var(--fg); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 12px; color: var(--muted); letter-spacing: .1em; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; }
+  .credit { opacity: .6; transition: opacity .3s, color .3s; }
+  .credit:hover { opacity: 1; }
+  .credit a { border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
+  .credit a:hover { color: var(--accent); border-color: var(--accent); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1100px) {
+    .wrap { padding: 0 32px; }
+    nav { gap: 20px; }
+    .services { grid-template-columns: 1fr 1fr; }
+    .service:nth-child(3) { padding-left: 0; border-left: 0; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 64px; }
+    .about { gap: 48px; }
+    section { padding: 112px 0; }
+  }
+  @media (max-width: 900px) {
+    .wrap { padding: 0 22px; }
+    header .wrap { height: 66px; }
+    nav, header .btn { display: none; }
+    .burger { display: block; }
+    .mobile-menu { display: flex; flex-direction: column; justify-content: center; gap: 26px; position: fixed; inset: 0; z-index: 9; padding: 0 22px; background: var(--bg); font-family: var(--serif); font-size: 40px; opacity: 0; pointer-events: none; transition: opacity .4s; }
+    .menu-open .mobile-menu { opacity: 1; pointer-events: auto; }
+    .menu-open { overflow: hidden; }
+    .projects { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .tile:nth-child(n) { grid-column: span 1; min-height: 380px; }
+    .tile:nth-child(1), .tile:nth-child(4) { grid-column: span 2; min-height: 460px; }
+    .about { grid-template-columns: 1fr; gap: 32px; }
+    section { padding: 96px 0; }
+    .label { margin-bottom: 40px; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding-bottom: 8vh; }
+    h1 { font-size: clamp(42px, 12.5vw, 62px); }
+    .hero-foot { margin-top: 40px; }
+    .services { grid-template-columns: 1fr; }
+    .service, .service + .service { padding: 28px 0; border-left: 0; }
+    .projects { grid-template-columns: 1fr; }
+    .tile:nth-child(n) { grid-column: span 1; min-height: 420px; }
+    .steps { grid-template-columns: 1fr; border-left: 0; row-gap: 0; }
+    .step { border-right: 0; border-top: 1px solid var(--line); padding: 30px 0; display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; }
+    .step .num { font-size: 40px; margin: 0; grid-row: span 2; }
+    .stats { gap: 32px; }
+    .stats b { font-size: 38px; }
+    .about p { font-size: 16px; }
+    .links { flex-direction: column; gap: 22px; }
+    footer .wrap { flex-direction: column; }
+  }
+
+  .loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; transition: transform 1s cubic-bezier(.77,0,.18,1); }
+  .loader.done { transform: translateY(-100%); }
+  .loader-inner { display: flex; flex-direction: column; align-items: center; transition: opacity .5s; }
+  .loader.done .loader-inner { opacity: 0; }
+  .loader .word { display: flex; align-items: center; font-weight: 500; font-size: clamp(40px, 9vw, 72px); line-height: 1; }
+  .loader .word span { opacity: 0; transform: translateY(14px); animation: up .7s ease forwards; }
+  .loader .word svg { width: .62em; height: .78em; margin: 0 .04em; }
+  .loader .word svg path { opacity: 0; transform: scale(.6); transform-origin: 50% 50%; transform-box: fill-box; animation: scale .5s ease forwards; }
+  .loader .word svg path:nth-child(1) { animation-delay: .1s; }
+  .loader .word svg path:nth-child(2) { animation-delay: .25s; }
+  .loader .word svg path:nth-child(3) { animation-delay: .4s; }
+  .loader .word svg path:nth-child(4) { animation-delay: .55s; }
+  .loader .word span:first-child { animation-delay: .7s; }
+  .loader .word span:last-child { animation-delay: .8s; }
+  .loader .sub { font-size: clamp(11px, 1.6vw, 14px); letter-spacing: .5em; padding-left: .5em; color: var(--muted); margin-top: 14px; opacity: 0; animation: fade .8s ease 1.1s forwards; }
+  .loader .bar { width: 120px; height: 1px; background: var(--line); margin-top: 36px; overflow: hidden; }
+  .loader .bar i { display: block; height: 100%; width: 100%; background: var(--accent); transform: translateX(-100%); animation: bar 1.6s ease .2s forwards; }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  @keyframes scale { to { opacity: var(--o, 1); transform: none; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes bar { to { transform: none; } }
+  .loading { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    .loader *, .loader { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .2s !important; }
+  }
+</style>
+</head>
+<body class="loading">
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="word"><span>c</span><svg viewBox="0 0 15 19" fill="#c9b38f"><path d="M7.5 0c1.4 1.4 2 2.6 2 3.6H5.5c0-1 .6-2.2 2-3.6z"/><path d="M3.6 5h7.8c1.4 1.3 2.1 2.7 2.1 4.1H1.5C1.5 7.7 2.2 6.3 3.6 5z" style="--o:.85"/><path d="M1.2 10.5h12.6c.6 1.5.6 3-.2 4.4H1.4c-.8-1.4-.8-2.9-.2-4.4z" style="--o:.7"/><path d="M2.6 16.3h9.8c-1.3 1.6-3 2.5-4.9 2.5s-3.6-.9-4.9-2.5z" style="--o:.55"/></svg><span>siness</span></div>
+    <div class="sub">DESIGN</div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Cosiness Design">
+      <span class="word">c<svg viewBox="0 0 15 19" fill="#c9b38f"><path d="M7.5 0c1.4 1.4 2 2.6 2 3.6H5.5c0-1 .6-2.2 2-3.6z"/><path d="M3.6 5h7.8c1.4 1.3 2.1 2.7 2.1 4.1H1.5C1.5 7.7 2.2 6.3 3.6 5z" opacity=".85"/><path d="M1.2 10.5h12.6c.6 1.5.6 3-.2 4.4H1.4c-.8-1.4-.8-2.9-.2-4.4z" opacity=".7"/><path d="M2.6 16.3h9.8c-1.3 1.6-3 2.5-4.9 2.5s-3.6-.9-4.9-2.5z" opacity=".55"/></svg>siness</span>
+      <span class="sub">DESIGN</span>
+    </a>
+    <nav>
+      <a href="#services" data-i="nav.services"></a>
+      <a href="#projects" data-i="nav.projects"></a>
+      <a href="#process" data-i="nav.process"></a>
+      <a href="#about" data-i="nav.about"></a>
+      <a href="#contact" data-i="nav.contact"></a>
+    </nav>
+    <div class="right">
+      <div class="lang">
+        <button data-lang="uk">UA</button>
+        <button data-lang="ru">RU</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="https://t.me/cosiness_des" target="_blank" rel="noopener" class="btn" data-i="cta.write"></a>
+      <button class="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="#services" data-i="nav.services"></a>
+  <a href="#projects" data-i="nav.projects"></a>
+  <a href="#process" data-i="nav.process"></a>
+  <a href="#about" data-i="nav.about"></a>
+  <a href="#contact" data-i="nav.contact"></a>
+</div>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow reveal" data-i="hero.eyebrow"></div>
+    <h1 class="reveal" data-i="hero.title"></h1>
+    <div class="hero-foot reveal">
+      <p data-i="hero.text"></p>
+      <a href="https://t.me/cosiness_des" target="_blank" rel="noopener" class="btn" data-i="cta.consult"></a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="label reveal" data-i="nav.services"></div>
+      <div class="services reveal">
+        <div class="service"><h3 data-i="s1.t"></h3><p data-i="s1.p"></p></div>
+        <div class="service"><h3 data-i="s2.t"></h3><p data-i="s2.p"></p></div>
+        <div class="service"><h3 data-i="s3.t"></h3><p data-i="s3.p"></p></div>
+        <div class="service"><h3 data-i="s4.t"></h3><p data-i="s4.p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="label reveal" data-i="nav.projects"></div>
+      <div class="projects">
+        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/house-stairs.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p1"></b><span data-i="p.priv"></span></div></a>
+        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/hallway.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p2"></b><span data-i="p.priv"></span></div></a>
+        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/multicook-1.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p3"></b><span data-i="p.comm"></span></div></a>
+        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/wardrobe.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p4"></b><span data-i="p.priv"></span></div></a>
+        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/multicook-2.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p5"></b><span data-i="p.comm"></span></div></a>
+        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/landing.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p6"></b><span data-i="p.priv"></span></div></a>
+      </div>
+      <p class="note" data-i="p.note"></p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="label reveal" data-i="nav.process"></div>
+      <div class="steps">
+        <div class="step reveal"><div class="num">01</div><h3 data-i="st1.t"></h3><p data-i="st1.p"></p></div>
+        <div class="step reveal"><div class="num">02</div><h3 data-i="st2.t"></h3><p data-i="st2.p"></p></div>
+        <div class="step reveal"><div class="num">03</div><h3 data-i="st3.t"></h3><p data-i="st3.p"></p></div>
+        <div class="step reveal"><div class="num">04</div><h3 data-i="st4.t"></h3><p data-i="st4.p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="label reveal" data-i="nav.about"></div>
+      <div class="about">
+        <h2 class="reveal" data-i="about.title"></h2>
+        <div class="reveal">
+          <p data-i="about.p1"></p>
+          <p data-i="about.p2"></p>
+          <div class="stats">
+            <div><b>6.6K+</b><span data-i="stat.followers"></span></div>
+            <div><b>4</b><span data-i="stat.services"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="label reveal" data-i="nav.contact"></div>
+      <h2 class="reveal" data-i="contact.title"></h2>
+      <div class="links reveal">
+        <a href="https://t.me/cosiness_des" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener">Instagram</a>
+        <a href="tel:+380939325888" data-i="contact.phone" title="+380 93 932 58 88"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Cosiness Design</span>
+    <span class="credit" data-i="footer.credit"></span>
+    <a href="#" data-i="footer.top"></a>
+  </div>
+</footer>
+
+<script>
+  const T = {
+    uk: {
+      'nav.services': 'Послуги', 'nav.projects': 'Проєкти', 'nav.process': 'Процес', 'nav.about': 'Про нас', 'nav.contact': 'Контакти',
+      'cta.write': 'Написати', 'cta.consult': 'Отримати консультацію',
+      'hero.eyebrow': 'Дизайн — Проєктування — Реалізація під ключ',
+      'hero.title': 'Простір, у якому <em>затишно</em> жити',
+      'hero.text': 'Студія дизайну інтерʼєру Cosiness Design. Від першої ідеї та креслень до готового простору під ключ.',
+      's1.t': 'Дизайн інтерʼєру', 's1.p': 'Концепція, планування, підбір матеріалів і фотореалістичні візуалізації.',
+      's2.t': 'Архітектурне проєктування', 's2.p': 'Проєкти будинків і приміщень з урахуванням сценаріїв життя.',
+      's3.t': 'Технічні креслення', 's3.p': 'Повний комплект робочих креслень для будівельників і підрядників.',
+      's4.t': 'Реалізація під ключ', 's4.p': 'Комплектація, авторський нагляд і контроль до фінального результату.',
+      'p1': 'Будинок зі світлими сходами', 'p2': 'Передпокій', 'p3': 'Multi Cook, Тбілісі', 'p4': 'Гардеробна система', 'p5': 'Multi Cook, зал', 'p6': 'Хол другого поверху',
+      'p.priv': 'Приватний інтерʼєр', 'p.comm': 'Комерційний простір',
+      'p.note': 'Більше проєктів — в Instagram @cosiness_des',
+      'st1.t': 'Знайомство', 'st1.p': 'Обговорюємо спосіб життя, побажання та бюджет.',
+      'st2.t': 'Концепція', 'st2.p': 'Планування, стиль, матеріали та візуалізації.',
+      'st3.t': 'Креслення', 'st3.p': 'Детальний робочий проєкт для реалізації.',
+      'st4.t': 'Реалізація', 'st4.p': 'Комплектація та авторський нагляд до завершення.',
+      'about.title': 'Створюємо інтерʼєри, у які хочеться повертатися',
+      'about.p1': 'Cosiness — це про затишок. Ми проєктуємо простори, що поєднують естетику, функціональність і комфорт щоденного життя.',
+      'about.p2': 'Беремо на себе всі етапи: від ідеї та креслень до реалізації, щоб ви могли зосередитися на результаті.',
+      'stat.followers': 'в Instagram', 'stat.services': 'напрями роботи',
+      'contact.title': 'Розкажіть про свій простір', 'contact.phone': 'Телефон', 'footer.top': 'Нагору ↑', 'footer.credit': 'Розробка сайту — <a href="https://www.linkedin.com/in/denys-levshenkov-bb20b7110/" target="_blank" rel="noopener">Denys Levshenkov</a>'
+    },
+    ru: {
+      'nav.services': 'Услуги', 'nav.projects': 'Проекты', 'nav.process': 'Процесс', 'nav.about': 'О нас', 'nav.contact': 'Контакты',
+      'cta.write': 'Написать', 'cta.consult': 'Получить консультацию',
+      'hero.eyebrow': 'Дизайн — Проектирование — Реализация под ключ',
+      'hero.title': 'Пространство, в котором <em>уютно</em> жить',
+      'hero.text': 'Студия дизайна интерьера Cosiness Design. От первой идеи и чертежей до готового пространства под ключ.',
+      's1.t': 'Дизайн интерьера', 's1.p': 'Концепция, планировка, подбор материалов и фотореалистичные визуализации.',
+      's2.t': 'Архитектурное проектирование', 's2.p': 'Проекты домов и помещений с учётом сценариев жизни.',
+      's3.t': 'Технические чертежи', 's3.p': 'Полный комплект рабочих чертежей для строителей и подрядчиков.',
+      's4.t': 'Реализация под ключ', 's4.p': 'Комплектация, авторский надзор и контроль до финального результата.',
+      'p1': 'Дом со светлой лестницей', 'p2': 'Прихожая', 'p3': 'Multi Cook, Тбилиси', 'p4': 'Гардеробная система', 'p5': 'Multi Cook, зал', 'p6': 'Холл второго этажа',
+      'p.priv': 'Частный интерьер', 'p.comm': 'Коммерческое пространство',
+      'p.note': 'Больше проектов — в Instagram @cosiness_des',
+      'st1.t': 'Знакомство', 'st1.p': 'Обсуждаем образ жизни, пожелания и бюджет.',
+      'st2.t': 'Концепция', 'st2.p': 'Планировка, стиль, материалы и визуализации.',
+      'st3.t': 'Чертежи', 'st3.p': 'Детальный рабочий проект для реализации.',
+      'st4.t': 'Реализация', 'st4.p': 'Комплектация и авторский надзор до завершения.',
+      'about.title': 'Создаём интерьеры, в которые хочется возвращаться',
+      'about.p1': 'Cosiness — это про уют. Мы проектируем пространства, где сочетаются эстетика, функциональность и комфорт каждого дня.',
+      'about.p2': 'Берём на себя все этапы: от идеи и чертежей до реализации, чтобы вы могли сосредоточиться на результате.',
+      'stat.followers': 'в Instagram', 'stat.services': 'направления',
+      'contact.title': 'Расскажите о своём пространстве', 'contact.phone': 'Телефон', 'footer.top': 'Наверх ↑', 'footer.credit': 'Разработка сайта — <a href="https://www.linkedin.com/in/denys-levshenkov-bb20b7110/" target="_blank" rel="noopener">Denys Levshenkov</a>'
+    },
+    en: {
+      'nav.services': 'Services', 'nav.projects': 'Projects', 'nav.process': 'Process', 'nav.about': 'About', 'nav.contact': 'Contact',
+      'cta.write': 'Get in touch', 'cta.consult': 'Book a consultation',
+      'hero.eyebrow': 'Design — Architecture — Turnkey delivery',
+      'hero.title': 'Spaces that feel <em>cosy</em> to live in',
+      'hero.text': 'Cosiness Design is an interior design studio. From the first idea and drawings to a finished, turnkey space.',
+      's1.t': 'Interior design', 's1.p': 'Concept, layout, material selection and photorealistic visualisations.',
+      's2.t': 'Architectural design', 's2.p': 'Houses and spaces planned around the way you live.',
+      's3.t': 'Technical drawings', 's3.p': 'A complete set of working drawings for builders and contractors.',
+      's4.t': 'Turnkey delivery', 's4.p': 'Procurement, design supervision and control through to the final result.',
+      'p1': 'House with a lit staircase', 'p2': 'Entrance hall', 'p3': 'Multi Cook, Tbilisi', 'p4': 'Wardrobe wall', 'p5': 'Multi Cook, sales floor', 'p6': 'Upstairs landing',
+      'p.priv': 'Private interior', 'p.comm': 'Commercial space',
+      'p.note': 'More projects on Instagram @cosiness_des',
+      'st1.t': 'Brief', 'st1.p': 'We talk about your lifestyle, wishes and budget.',
+      'st2.t': 'Concept', 'st2.p': 'Layout, style, materials and visualisations.',
+      'st3.t': 'Drawings', 'st3.p': 'A detailed working project ready to build.',
+      'st4.t': 'Delivery', 'st4.p': 'Procurement and supervision until it is done.',
+      'about.title': 'Interiors you want to come back to',
+      'about.p1': 'Cosiness is about comfort. We design spaces that bring together aesthetics, function and everyday ease.',
+      'about.p2': 'We handle every stage, from idea and drawings to delivery, so you can focus on the result.',
+      'stat.followers': 'on Instagram', 'stat.services': 'disciplines',
+      'contact.title': 'Tell us about your space', 'contact.phone': 'Phone', 'footer.top': 'Back to top ↑', 'footer.credit': 'Website by <a href="https://www.linkedin.com/in/denys-levshenkov-bb20b7110/" target="_blank" rel="noopener">Denys Levshenkov</a>'
+    }
+  }
+
+  const setLang = lang => {
+    const dict = T[lang]
+    document.documentElement.lang = lang
+    document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = dict[el.dataset.i] ?? '' })
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang))
+    localStorage.setItem('lang', lang)
+  }
+  setLang(T[localStorage.getItem('lang')] ? localStorage.getItem('lang') : 'uk')
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)))
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } })
+  }, { threshold: 0.12 })
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el))
+  document.querySelector('.burger').addEventListener('click', () => document.body.classList.toggle('menu-open'))
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')))
+  const start = performance.now()
+  window.addEventListener('load', () => {
+    const wait = Math.max(0, 1900 - (performance.now() - start))
+    setTimeout(() => {
+      document.querySelector('.loader').classList.add('done')
+      document.body.classList.remove('loading')
+      setTimeout(() => document.querySelector('.loader').remove(), 1100)
+    }, wait)
+  })
+</script>
+</body>
+</html>
