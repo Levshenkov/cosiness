@@ -62,7 +62,6 @@
   .theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .theme .moon, [data-theme="light"] .theme .sun { display: none; }
   [data-theme="light"] .theme .moon { display: block; }
-  .mobile-menu .theme { display: none; }
   .btn { display: inline-block; border: 1px solid var(--fg); padding: 12px 24px; font-size: 11px; text-transform: uppercase; letter-spacing: .18em; transition: background .3s, color .3s; white-space: nowrap; }
   .btn:hover { background: var(--fg); color: var(--bg); }
   .burger { display: none; width: 40px; height: 40px; background: none; border: 0; cursor: pointer; position: relative; }
@@ -151,7 +150,7 @@
     header .wrap { height: 66px; }
     nav, header .btn { display: none; }
     .burger { display: block; }
-    .mobile-menu { display: flex; flex-direction: column; justify-content: center; gap: 26px; position: fixed; inset: 0; z-index: 9; padding: 0 22px; background: var(--bg); font-family: var(--serif); font-size: 40px; opacity: 0; pointer-events: none; transition: opacity .4s; }
+    .mobile-menu { display: flex; flex-direction: column; justify-content: center; gap: 22px; position: fixed; inset: 0; z-index: 9; padding: 0 22px; background: var(--bg); font-family: var(--serif); font-size: 30px; line-height: 1.3; opacity: 0; pointer-events: none; transition: opacity .4s; }
     .menu-open .mobile-menu { opacity: 1; pointer-events: auto; }
     .menu-open { overflow: hidden; }
     .projects { grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -167,11 +166,14 @@
     .hero .btn { margin-top: 44px; padding: 17px 30px; font-size: 12px; }
     header .wrap { gap: 8px; padding: 0 12px 0 18px; }
     .right { gap: 2px; }
-    .right .theme { display: none; }
-    .mobile-menu .theme { display: grid; width: 44px; height: 44px; margin: 14px 0 0 -9px; }
-    .mobile-menu .theme svg { width: 26px; height: 26px; }
-    .lang { gap: 0; letter-spacing: .08em; }
-    .lang button { padding: 8px 5px; }
+    .lang { flex-direction: column; gap: 0; height: 40px; font-size: 13px; letter-spacing: .08em; }
+    .lang button { display: none; flex: none; height: 40px; width: 50px; padding: 0; }
+    .lang button.on { display: block; order: -1; color: var(--nav); }
+    .lang button.on::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 7px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+    .lang.open button { display: block; background: var(--bg); }
+    .lang.open button.on { background: none; }
+    .theme { width: 40px; height: 40px; }
+    .theme svg { width: 22px; height: 22px; }
     .logo { gap: 10px; }
     .logo .mark { height: 38px; width: 33px; }
     .logo .word { width: 108px; height: 13.5px; }
@@ -255,7 +257,6 @@
   <a href="#process" data-i="nav.process"></a>
   <a href="#about" data-i="nav.about"></a>
   <a href="#contact" data-i="nav.contact"></a>
-  <button class="theme"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>
 </div>
 
 <main>
@@ -455,6 +456,9 @@
   }
   setLang(T[localStorage.getItem('lang')] ? localStorage.getItem('lang') : 'uk')
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)))
+
+  const langBox = document.querySelector('.lang')
+  document.addEventListener('click', e => langBox.classList.toggle('open', langBox.contains(e.target) && !langBox.classList.contains('open')))
 
   const setTheme = theme => {
     document.documentElement.dataset.theme = theme
