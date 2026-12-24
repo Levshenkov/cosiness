@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#101113">
 <script>if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'</script>
 <style>
-  :root, .hero, .tile {
+  :root, .hero, .tile, .gallery {
     --bg: #101113;
     --bg2: #17181b;
     --fg: #ecebe6;
@@ -36,7 +36,7 @@
     --dim: rgba(29,28,26,.62);
     color-scheme: light;
   }
-  .hero, .tile { color: var(--fg); }
+  .hero, .tile, .gallery { color: var(--fg); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { overflow-x: hidden; background: var(--bg); color: var(--fg); font-family: var(--sans); font-weight: 300; line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -92,16 +92,18 @@
   .service p { color: var(--muted); font-size: 15px; letter-spacing: .01em; line-height: 1.7; }
 
   .projects { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
-  .tile { position: relative; overflow: hidden; background: var(--bg2); min-height: 340px; display: flex; align-items: flex-end; padding: 26px; }
+  .tile { border: 0; font: inherit; text-align: left; cursor: pointer; position: relative; overflow: hidden; background: var(--bg2); min-height: 340px; display: flex; align-items: flex-end; padding: 26px; }
   .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s ease, filter .6s; filter: brightness(.88); }
   .tile:hover img { transform: scale(1.05); filter: brightness(1); }
   .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10,10,11,.75)); }
-  .tile:nth-child(1) { grid-column: span 7; min-height: 560px; }
-  .tile:nth-child(2) { grid-column: span 5; min-height: 560px; }
-  .tile:nth-child(3) { grid-column: span 5; min-height: 460px; }
-  .tile:nth-child(4) { grid-column: span 7; min-height: 460px; }
-  .tile:nth-child(5) { grid-column: span 6; min-height: 480px; }
-  .tile:nth-child(6) { grid-column: span 6; min-height: 480px; }
+  .tile:nth-child(6n+2) { grid-column: span 7; min-height: 560px; }
+  .tile:nth-child(6n+3) { grid-column: span 5; min-height: 560px; }
+  .tile:nth-child(6n+4) { grid-column: span 5; min-height: 460px; }
+  .tile:nth-child(6n+5) { grid-column: span 7; min-height: 460px; }
+  .tile:nth-child(6n+6) { grid-column: span 6; min-height: 480px; }
+  .tile:nth-child(6n+7) { grid-column: span 6; min-height: 480px; }
+  .tile:first-child { grid-column: span 12; min-height: 640px; }
+  .tile:last-child:nth-child(even) { grid-column: span 12; }
   .tile .cap { position: relative; z-index: 1; display: flex; justify-content: space-between; width: 100%; align-items: baseline; gap: 16px; }
   .tile .cap b { font-family: var(--serif); font-weight: 300; font-size: 26px; }
   .tile .cap span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(236,235,230,.75); white-space: nowrap; }
@@ -132,6 +134,27 @@
   .credit a { border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
   .credit a:hover { color: var(--accent); border-color: var(--accent); }
 
+  .gallery { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: #0c0c0e; }
+  .gallery[open] { display: grid; grid-template-rows: auto 1fr auto; }
+  .gallery::backdrop { background: none; }
+  .gallery button { background: none; border: 0; color: var(--nav); cursor: pointer; font: inherit; width: 48px; height: 48px; display: grid; place-items: center; transition: color .3s; }
+  .gallery button:hover { color: var(--accent); }
+  .gallery button:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .gallery svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .g-top, .g-foot { padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .g-count { font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .g-stage { position: relative; min-height: 0; }
+  .g-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 0 84px; }
+  .g-stage button { position: absolute; top: calc(50% - 24px); }
+  .g-prev { left: 18px; } .g-next { right: 18px; }
+  .g-foot { align-items: baseline; padding: 22px 40px 28px; max-height: 30vh; overflow: auto; }
+  .g-foot b { display: block; font-family: var(--serif); font-weight: 300; font-size: 30px; line-height: 1.2; }
+  .g-foot p { color: rgba(236,235,230,.7); max-width: 70ch; margin-top: 8px; white-space: pre-line; }
+  .g-foot p:empty { display: none; }
+  .g-foot span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .gallery.single .g-stage button, .gallery.single .g-count { visibility: hidden; }
+  body:has(.gallery[open]) { overflow: hidden; }
+
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
@@ -154,8 +177,8 @@
     .menu-open .mobile-menu { opacity: 1; pointer-events: auto; }
     .menu-open { overflow: hidden; }
     .projects { grid-template-columns: 1fr 1fr; gap: 14px; }
-    .tile:nth-child(n) { grid-column: span 1; min-height: 380px; }
-    .tile:nth-child(1), .tile:nth-child(4) { grid-column: span 2; min-height: 460px; }
+    .tile:nth-child(n), .tile:last-child:nth-child(n) { grid-column: span 1; min-height: 380px; }
+    .tile.tile:nth-child(3n+1), .tile.tile:last-child:nth-child(3n+2) { grid-column: span 2; min-height: 460px; }
     .about { grid-template-columns: 1fr; gap: 32px; }
     section { padding: 96px 0; }
     .label { margin-bottom: 40px; }
@@ -181,7 +204,7 @@
     .services { grid-template-columns: 1fr; }
     .service, .service + .service { padding: 28px 0; border-left: 0; }
     .projects { grid-template-columns: 1fr; }
-    .tile:nth-child(n) { grid-column: span 1; min-height: 420px; }
+    .tile.tile:nth-child(n), .tile.tile:last-child:nth-child(n) { grid-column: span 1; min-height: 420px; }
     .steps { grid-template-columns: 1fr; border-left: 0; row-gap: 0; }
     .step { border-right: 0; border-top: 1px solid var(--line); padding: 30px 0; display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; }
     .step .num { font-size: 40px; margin: 0; grid-row: span 2; }
@@ -189,6 +212,11 @@
     .stats b { font-size: 38px; }
     .about p { font-size: 16px; }
     .links { flex-direction: column; gap: 22px; }
+    .g-top { padding: 8px 10px 8px 20px; }
+    .g-stage img { padding: 0; }
+    .g-stage button { display: none; }
+    .g-foot { flex-direction: column; gap: 8px; padding: 18px 20px 28px; }
+    .g-foot b { font-size: 26px; }
     footer .wrap { flex-direction: column; }
   }
 
@@ -341,6 +369,16 @@
   </section>
 </main>
 
+<dialog class="gallery">
+  <div class="g-top"><span class="g-count"></span><button class="g-close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="g-stage">
+    <img alt="">
+    <button class="g-prev"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button class="g-next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
+  <div class="g-foot"><div><b></b><p></p></div><span></span></div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <span>© 2026 <span data-i="brand"></span></span>
@@ -352,7 +390,7 @@
 <script>
   const T = {
     uk: {
-      'brand': 'Шишкін', 'title': 'Шишкін — дизайн і будівництво', 'theme': 'Змінити тему',
+      'brand': 'Шишкін', 'title': 'Шишкін — дизайн і будівництво', 'theme': 'Змінити тему', 'g.close': 'Закрити', 'g.prev': 'Попереднє фото', 'g.next': 'Наступне фото',
       'nav.services': 'Послуги', 'nav.projects': 'Проєкти', 'nav.process': 'Процес', 'nav.about': 'Про нас', 'nav.contact': 'Контакти',
       'cta.write': 'Написати', 'cta.consult': 'Отримати консультацію',
       'hero.eyebrow': 'Дизайн&nbsp;— Проєктування&nbsp;— Реалізація під ключ',
@@ -375,7 +413,7 @@
       'contact.title': 'Розкажіть про свій простір', 'contact.phone': 'Телефон', 'footer.top': 'Нагору ↑', 'footer.credit': 'Розробка сайту — <a href="https://www.linkedin.com/in/denys-levshenkov-bb20b7110/" target="_blank" rel="noopener">Denys Levshenkov</a>'
     },
     ru: {
-      'brand': 'Шишкин', 'title': 'Шишкин — дизайн и строительство', 'theme': 'Сменить тему',
+      'brand': 'Шишкин', 'title': 'Шишкин — дизайн и строительство', 'theme': 'Сменить тему', 'g.close': 'Закрыть', 'g.prev': 'Предыдущее фото', 'g.next': 'Следующее фото',
       'nav.services': 'Услуги', 'nav.projects': 'Проекты', 'nav.process': 'Процесс', 'nav.about': 'О нас', 'nav.contact': 'Контакты',
       'cta.write': 'Написать', 'cta.consult': 'Получить консультацию',
       'hero.eyebrow': 'Дизайн&nbsp;— Проектирование&nbsp;— Реализация под ключ',
@@ -398,7 +436,7 @@
       'contact.title': 'Расскажите о своём пространстве', 'contact.phone': 'Телефон', 'footer.top': 'Наверх ↑', 'footer.credit': 'Разработка сайта — <a href="https://www.linkedin.com/in/denys-levshenkov-bb20b7110/" target="_blank" rel="noopener">Denys Levshenkov</a>'
     },
     en: {
-      'brand': 'Shyshkin', 'title': 'Shyshkin — design and construction', 'theme': 'Switch theme',
+      'brand': 'Shyshkin', 'title': 'Shyshkin — design and construction', 'theme': 'Switch theme', 'g.close': 'Close', 'g.prev': 'Previous photo', 'g.next': 'Next photo',
       'nav.services': 'Services', 'nav.projects': 'Projects', 'nav.process': 'Process', 'nav.about': 'About', 'nav.contact': 'Contact',
       'cta.write': 'Get in touch', 'cta.consult': 'Book a consultation',
       'hero.eyebrow': 'Design&nbsp;— Architecture&nbsp;— Turnkey delivery',
@@ -421,7 +459,7 @@
       'contact.title': 'Tell us about your space', 'contact.phone': 'Phone', 'footer.top': 'Back to top ↑', 'footer.credit': 'Website by <a href="https://www.linkedin.com/in/denys-levshenkov-bb20b7110/" target="_blank" rel="noopener">Denys Levshenkov</a>'
     },
     pl: {
-      'brand': 'Shyshkin', 'title': 'Shyshkin — projektowanie i budowa', 'theme': 'Zmień motyw',
+      'brand': 'Shyshkin', 'title': 'Shyshkin — projektowanie i budowa', 'theme': 'Zmień motyw', 'g.close': 'Zamknij', 'g.prev': 'Poprzednie zdjęcie', 'g.next': 'Następne zdjęcie',
       'nav.services': 'Usługi', 'nav.projects': 'Projekty', 'nav.process': 'Proces', 'nav.about': 'O nas', 'nav.contact': 'Kontakt',
       'cta.write': 'Napisz do nas', 'cta.consult': 'Umów konsultację',
       'hero.eyebrow': 'Design&nbsp;— Projektowanie&nbsp;— Realizacja pod klucz',
@@ -445,6 +483,20 @@
     }
   }
 
+  const SANITY = 'https://5xbc3h81.apicdn.sanity.io/v2025-02-19/data/query/production?query='
+  const QUERY = `*[_type == "project" && defined(cover.asset)] | order(order asc, _createdAt desc) {
+    title, description, kind, "cover": cover.asset->url, "spot": cover.hotspot { x, y }, "gallery": gallery[].asset->url
+  }`
+  let projects = []
+  const text = field => field?.[document.documentElement.lang] || field?.uk || ''
+  const kind = project => T[document.documentElement.lang][project.kind === 'commercial' ? 'p.comm' : 'p.priv']
+  const photo = (url, width) => `${url}?w=${width}&fit=max&auto=format`
+  const labelTiles = () => document.querySelectorAll('.projects .tile').forEach((tile, i) => {
+    if (!projects[i]) return
+    tile.querySelector('b').textContent = text(projects[i].title)
+    tile.querySelector('span').textContent = kind(projects[i])
+  })
+
   const setLang = lang => {
     const dict = T[lang]
     document.documentElement.lang = lang
@@ -452,6 +504,8 @@
     document.querySelectorAll('.theme').forEach(b => { b.ariaLabel = b.title = dict.theme })
     document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = dict[el.dataset.i] ?? '' })
     document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang))
+    for (const k of ['close', 'prev', 'next']) document.querySelector('.g-' + k).ariaLabel = dict['g.' + k]
+    labelTiles()
     localStorage.setItem('lang', lang)
   }
   setLang(T[localStorage.getItem('lang')] ? localStorage.getItem('lang') : 'uk')
@@ -472,6 +526,65 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } })
   }, { threshold: 0.12 })
   document.querySelectorAll('.reveal').forEach(el => io.observe(el))
+
+  const gallery = document.querySelector('.gallery')
+  const stage = gallery.querySelector('.g-stage')
+  let photos = [], current = 0
+  const show = i => {
+    current = (i + photos.length) % photos.length
+    stage.querySelector('img').src = photo(photos[current], 2000)
+    gallery.querySelector('.g-count').textContent = `${current + 1} / ${photos.length}`
+    if (photos.length > 1) new Image().src = photo(photos[(current + 1) % photos.length], 2000)
+  }
+  const openProject = project => {
+    photos = [project.cover, ...(project.gallery ?? []).filter(url => url && url !== project.cover)]
+    gallery.classList.toggle('single', photos.length < 2)
+    gallery.querySelector('.g-foot b').textContent = text(project.title)
+    gallery.querySelector('.g-foot p').textContent = text(project.description)
+    gallery.querySelector('.g-foot span').textContent = kind(project)
+    show(0)
+    gallery.showModal()
+  }
+  gallery.querySelector('.g-close').addEventListener('click', () => gallery.close())
+  gallery.querySelector('.g-prev').addEventListener('click', () => show(current - 1))
+  gallery.querySelector('.g-next').addEventListener('click', () => show(current + 1))
+  gallery.addEventListener('close', () => stage.querySelector('img').removeAttribute('src'))
+  gallery.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(current - 1)
+    if (e.key === 'ArrowRight') show(current + 1)
+  })
+  let touchX = null
+  stage.addEventListener('touchstart', e => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null }, { passive: true })
+  stage.addEventListener('touchend', e => {
+    if (touchX === null) return
+    const dx = e.changedTouches[0].clientX - touchX
+    if (Math.abs(dx) > 45) show(current + (dx < 0 ? 1 : -1))
+  })
+
+  const makeTile = (project, i) => {
+    const tile = document.createElement('button')
+    tile.className = 'tile reveal'
+    tile.innerHTML = '<img alt="" loading="lazy"><div class="cap"><b></b><span></span></div>'
+    const img = tile.querySelector('img')
+    img.sizes = i ? '(max-width: 560px) 100vw, 700px' : '(max-width: 1240px) 100vw, 1240px'
+    img.srcset = [700, 1100, 1600].map(w => `${photo(project.cover, w)} ${w}w`).join(', ')
+    img.src = photo(project.cover, 1100)
+    if (project.spot) img.style.objectPosition = `${project.spot.x * 100}% ${project.spot.y * 100}%`
+    tile.addEventListener('click', () => openProject(project))
+    return tile
+  }
+  fetch(SANITY + encodeURIComponent(QUERY))
+    .then(res => res.ok ? res.json() : Promise.reject(res.status))
+    .then(({ result }) => {
+      if (!result.length) return
+      projects = result
+      const tiles = projects.map(makeTile)
+      document.querySelector('.projects').replaceChildren(...tiles)
+      labelTiles()
+      tiles.forEach(tile => io.observe(tile))
+    })
+    .catch(error => console.warn('Projects API unavailable, showing built-in tiles', error))
+
   document.querySelector('.burger').addEventListener('click', () => document.body.classList.toggle('menu-open'))
   document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')))
   const start = performance.now()
