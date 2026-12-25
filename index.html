@@ -155,6 +155,11 @@
   .g-foot p:empty { display: none; }
   .g-foot span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
   .gallery.single .g-stage button, .gallery.single .g-count { visibility: hidden; }
+  @media (min-width: 561px) {
+    .g-foot { flex-direction: column; align-items: center; text-align: center; }
+    .g-foot span { position: absolute; top: 38px; left: 50%; transform: translate(-50%, -50%); }
+    .g-foot p { margin-inline: auto; text-wrap: balance; }
+  }
   body:has(.gallery[open]) { overflow: hidden; }
 
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
