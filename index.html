@@ -46,10 +46,10 @@
   header { position: fixed; inset: 0 0 auto 0; z-index: 10; backdrop-filter: blur(10px); background: var(--head); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 24px; }
   .logo { display: flex; align-items: center; gap: 14px; line-height: 1; }
-  .logo .mark { height: 46px; width: 40px; }
+  .logo .mark { height: 46px; width: 41px; }
   .logo .text { display: flex; flex-direction: column; gap: 7px; }
-  .logo .word { width: 132px; height: 16.5px; }
-  .logo .sub { font-size: 8.5px; font-weight: 400; letter-spacing: .18em; white-space: nowrap; }
+  .logo .word { width: 140px; height: 17px; }
+  .logo .sub { width: 140px; height: 7.2px; }
   nav { display: flex; gap: 32px; font-size: 12px; text-transform: uppercase; letter-spacing: .16em; color: var(--nav); }
   nav a:hover { color: var(--fg); }
   .right { display: flex; align-items: center; gap: 22px; }
@@ -86,24 +86,16 @@
   h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.1; max-width: 18ch; }
 
   .services { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-  .service { padding: 36px 28px 40px 0; border-bottom: 1px solid var(--line); }
+  .service { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; padding: 36px 28px 40px 0; border-bottom: 1px solid var(--line); }
   .service + .service { padding-left: 28px; border-left: 1px solid var(--line); }
   .service h3 { font-family: var(--serif); font-weight: 300; font-size: 30px; line-height: 1.15; margin-bottom: 16px; }
   .service p { color: var(--muted); font-size: 15px; letter-spacing: .01em; line-height: 1.7; }
 
-  .projects { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
-  .tile { border: 0; font: inherit; text-align: left; cursor: pointer; position: relative; overflow: hidden; background: var(--bg2); min-height: 340px; display: flex; align-items: flex-end; padding: 26px; }
+  .projects { display: grid; gap: 20px; }
+  .tile { border: 0; font: inherit; text-align: left; cursor: pointer; position: relative; overflow: hidden; background: var(--bg2); min-height: 640px; display: flex; align-items: flex-end; padding: 26px; }
   .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s ease, filter .6s; filter: brightness(.88); }
   .tile:hover img { transform: scale(1.05); filter: brightness(1); }
   .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10,10,11,.75)); }
-  .tile:nth-child(6n+2) { grid-column: span 7; min-height: 560px; }
-  .tile:nth-child(6n+3) { grid-column: span 5; min-height: 560px; }
-  .tile:nth-child(6n+4) { grid-column: span 5; min-height: 460px; }
-  .tile:nth-child(6n+5) { grid-column: span 7; min-height: 460px; }
-  .tile:nth-child(6n+6) { grid-column: span 6; min-height: 480px; }
-  .tile:nth-child(6n+7) { grid-column: span 6; min-height: 480px; }
-  .tile:first-child { grid-column: span 12; min-height: 640px; }
-  .tile:last-child:nth-child(even) { grid-column: span 12; }
   .tile .cap { position: relative; z-index: 1; display: flex; justify-content: space-between; width: 100%; align-items: baseline; gap: 16px; }
   .tile .cap b { font-family: var(--serif); font-weight: 300; font-size: 26px; }
   .tile .cap span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(236,235,230,.75); white-space: nowrap; }
@@ -144,11 +136,12 @@
   .g-top, .g-foot { padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
   .g-count { font-size: 12px; letter-spacing: .2em; color: var(--muted); }
   .g-stage { position: relative; min-height: 0; }
-  .g-track { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .g-track { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 24px; overflow: hidden auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; container-type: size; }
   .g-track::-webkit-scrollbar { display: none; }
-  .g-track img { flex: 0 0 100%; width: 100%; min-width: 0; height: 100%; object-fit: contain; padding: 0 84px; scroll-snap-align: center; scroll-snap-stop: always; }
-  .g-stage button { position: absolute; top: calc(50% - 24px); }
-  .g-prev { left: 18px; } .g-next { right: 18px; }
+  .g-track img { flex: none; width: 100%; height: 100cqh; object-fit: contain; padding: 0 84px; scroll-snap-align: center; scroll-snap-stop: always; }
+  .g-stage button { position: absolute; right: 18px; }
+  .g-stage svg { transform: rotate(90deg); }
+  .g-prev { bottom: 50%; } .g-next { top: 50%; }
   .g-foot { align-items: baseline; padding: 22px 40px 28px; max-height: 30vh; overflow: auto; }
   .g-foot b { display: block; font-family: var(--serif); font-weight: 300; font-size: 30px; line-height: 1.2; }
   .g-foot p { color: rgba(236,235,230,.7); max-width: 70ch; margin-top: 8px; white-space: pre-line; }
@@ -183,9 +176,8 @@
     .mobile-menu { display: flex; flex-direction: column; justify-content: center; gap: 22px; position: fixed; inset: 0; z-index: 9; padding: 0 22px; background: var(--bg); font-family: var(--serif); font-size: 30px; line-height: 1.3; opacity: 0; pointer-events: none; transition: opacity .4s; }
     .menu-open .mobile-menu { opacity: 1; pointer-events: auto; }
     .menu-open { overflow: hidden; }
-    .projects { grid-template-columns: 1fr 1fr; gap: 14px; }
-    .tile:nth-child(n), .tile:last-child:nth-child(n) { grid-column: span 1; min-height: 380px; }
-    .tile.tile:nth-child(3n+1), .tile.tile:last-child:nth-child(3n+2) { grid-column: span 2; min-height: 460px; }
+    .projects { gap: 14px; }
+    .tile { min-height: 460px; }
     .about { grid-template-columns: 1fr; gap: 32px; }
     section { padding: 96px 0; }
     .label { margin-bottom: 40px; }
@@ -205,13 +197,12 @@
     .theme { width: 40px; height: 40px; }
     .theme svg { width: 22px; height: 22px; }
     .logo { gap: 10px; }
-    .logo .mark { height: 38px; width: 33px; }
-    .logo .word { width: 108px; height: 13.5px; }
-    .logo .sub { font-size: 7px; }
+    .logo .mark { height: 38px; width: 34px; }
+    .logo .word { width: 118px; height: 14.4px; }
+    .logo .sub { width: 118px; height: 6px; }
     .services { grid-template-columns: 1fr; }
     .service, .service + .service { padding: 28px 0; border-left: 0; }
-    .projects { grid-template-columns: 1fr; }
-    .tile.tile:nth-child(n), .tile.tile:last-child:nth-child(n) { grid-column: span 1; min-height: 420px; }
+    .tile { min-height: 420px; }
     .steps { grid-template-columns: 1fr; border-left: 0; row-gap: 0; }
     .step { border-right: 0; border-top: 1px solid var(--line); padding: 30px 0; display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; }
     .step .num { font-size: 40px; margin: 0; grid-row: span 2; }
@@ -221,11 +212,10 @@
     .links { flex-direction: column; gap: 22px; }
     .g-top { padding: 8px 10px 8px 20px; }
     .g-track { gap: 10px; bottom: 76px; }
-    .g-track img { flex-basis: 88%; padding: 0; }
+    .g-track img { padding: 0; }
     .gallery.single .g-track { bottom: 0; }
-    .gallery.single .g-track img { flex-basis: 100%; }
-    .g-stage button { top: auto; bottom: 12px; border: 1px solid rgba(236,235,230,.3); border-radius: 50%; }
-    .g-prev { left: calc(50% - 58px); } .g-next { right: calc(50% - 58px); }
+    .g-stage button { top: auto; right: auto; bottom: 12px; border: 1px solid rgba(236,235,230,.3); border-radius: 50%; }
+    .g-prev { left: calc(50% - 58px); } .g-next { left: calc(50% + 10px); }
     .g-foot { flex-direction: column; gap: 8px; padding: 18px 20px 28px; }
     .g-foot b { font-size: 26px; }
     footer .wrap { flex-direction: column; }
@@ -235,11 +225,11 @@
   .loader.done { transform: translateY(-100%); }
   .loader-inner { display: flex; flex-direction: column; align-items: center; transition: opacity .5s; }
   .loader.done .loader-inner { opacity: 0; }
-  .loader .mark { width: 150px; height: 174px; }
+  .loader .mark { width: 157px; height: 174px; }
   .loader .mark .line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.3s ease .1s forwards; }
   .loader .mark .roof { opacity: 0; animation: fade .6s ease 1.1s forwards; }
-  .loader .word { width: 240px; height: 30px; margin-top: 34px; opacity: 0; transform: translateY(14px); animation: up .7s ease .7s forwards; }
-  .loader .sub { font-size: 15.5px; font-weight: 400; letter-spacing: .18em; white-space: nowrap; line-height: 1; margin-top: 14px; opacity: 0; animation: fade .7s ease 1s forwards; }
+  .loader .word { width: 240px; height: 29.3px; margin-top: 34px; opacity: 0; transform: translateY(14px); animation: up .7s ease .7s forwards; }
+  .loader .sub { width: 240px; height: 12.3px; margin-top: 11px; opacity: 0; animation: fade .7s ease 1s forwards; }
   .loader .bar { width: 120px; height: 1px; background: var(--line); margin-top: 36px; overflow: hidden; }
   .loader .bar i { display: block; height: 100%; width: 100%; background: var(--accent); transform: translateX(-100%); animation: bar 1.6s ease .2s forwards; }
   @keyframes up { to { opacity: 1; transform: none; } }
@@ -254,11 +244,12 @@
 </head>
 <body class="loading">
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-roof" viewBox="352 206 388 430"><polygon points="729.03 297.52 546.16 225.31 546.16 211.08 729.03 283.28 729.03 297.52"/></symbol><symbol id="logo-line" viewBox="352 206 388 430"><polygon points="729.03 304.66 546.16 232.46 546.16 225.31 729.03 297.52 729.03 304.66"/><polygon points="718.67 431.95 546 372.17 546 365.02 718.67 424.81 718.67 431.95"/><polygon points="477.75 473 368.1 428.38 368.1 421.24 477.75 465.86 477.75 473"/><polygon points="546 630.88 363 557.07 363 549.93 546 623.74 546 630.88"/><polygon points="368.1 299.27 546.16 232.46 546.16 225.31 368.1 292.13 368.1 299.27"/><polygon points="470.61 396.02 546 372.17 546 365.02 470.61 388.88 470.61 396.02"/><polygon points="546 630.88 718.67 560.84 718.67 553.7 546 623.74 546 630.88"/><rect x="368.1" y="292.13" width="7.14" height="136.25"/><rect x="711.52" y="425.65" width="7.14" height="134.27"/><rect x="470.61" y="388.87" width="7.14" height="81.17"/></symbol><symbol id="logo-word" viewBox="263 700 566 69"><path d="M289.55,768.29a48.86,48.86,0,0,1-14.66-2.19,32,32,0,0,1-11.11-5.65L268,751a34.19,34.19,0,0,0,9.71,5.14,35.44,35.44,0,0,0,11.86,2.05,25.72,25.72,0,0,0,8.31-1.12,10,10,0,0,0,4.67-3,6.88,6.88,0,0,0,1.49-4.34,6,6,0,0,0-2.15-4.81,16,16,0,0,0-5.55-2.89q-3.4-1.07-7.56-2t-8.31-2.19a34.8,34.8,0,0,1-7.57-3.27,16.38,16.38,0,0,1-5.55-5.37,15.7,15.7,0,0,1-2.15-8.59,17.66,17.66,0,0,1,2.85-9.75,19.58,19.58,0,0,1,8.68-7.1q5.84-2.65,14.8-2.66a46.8,46.8,0,0,1,11.67,1.49,33.74,33.74,0,0,1,10.08,4.3l-3.82,9.43a36.21,36.21,0,0,0-9.06-3.88,34.36,34.36,0,0,0-9-1.26,22.91,22.91,0,0,0-8.17,1.22,10,10,0,0,0-4.58,3.17,7.38,7.38,0,0,0-1.44,4.48,6,6,0,0,0,2.1,4.81,14.76,14.76,0,0,0,5.51,2.85q3.41,1,7.6,2t8.36,2.19a34.82,34.82,0,0,1,7.56,3.17A14.86,14.86,0,0,1,316,748.87a17.55,17.55,0,0,1-2.85,9.67,19.53,19.53,0,0,1-8.72,7.09C300.47,767.41,295.53,768.29,289.55,768.29Z"/><path d="M498.49,768.29a48.75,48.75,0,0,1-14.65-2.19,31.91,31.91,0,0,1-11.11-5.65l4.2-9.43a34.06,34.06,0,0,0,9.71,5.14,35.43,35.43,0,0,0,11.85,2.05,25.64,25.64,0,0,0,8.31-1.12,9.88,9.88,0,0,0,4.67-3,6.83,6.83,0,0,0,1.5-4.34,6,6,0,0,0-2.15-4.81,16,16,0,0,0-5.56-2.89q-3.4-1.07-7.56-2t-8.31-2.19a34.51,34.51,0,0,1-7.56-3.27,16.5,16.5,0,0,1-5.56-5.37,15.7,15.7,0,0,1-2.14-8.59,17.65,17.65,0,0,1,2.84-9.75,19.61,19.61,0,0,1,8.69-7.1q5.83-2.65,14.8-2.66a46.8,46.8,0,0,1,11.67,1.49,33.85,33.85,0,0,1,10.08,4.3l-3.83,9.43a36.05,36.05,0,0,0-9.06-3.88,34.36,34.36,0,0,0-9-1.26,23,23,0,0,0-8.17,1.22,10,10,0,0,0-4.57,3.17,7.32,7.32,0,0,0-1.45,4.48,6,6,0,0,0,2.1,4.81,14.84,14.84,0,0,0,5.51,2.85q3.41,1,7.61,2c2.8.65,5.59,1.38,8.35,2.19a35.11,35.11,0,0,1,7.57,3.17,14.86,14.86,0,0,1,7.61,13.82,17.55,17.55,0,0,1-2.85,9.67,19.61,19.61,0,0,1-8.73,7.09Q507.46,768.3,498.49,768.29Z"/><path d="M770.18,767.36V702h10l41,50.33h-4.94V702h12v65.36h-10l-41-50.32h5v50.32Z"/><polygon points="355.09 728.9 355.09 702 342.95 702 342.95 767.36 355.09 767.36 355.09 740.85 355.09 728.9"/><polygon points="388.89 702 388.89 728.99 366.07 728.99 359.7 739.35 388.89 739.35 388.89 767.36 401.03 767.36 401.03 702 388.89 702"/><polygon points="564.03 728.9 564.03 702 551.9 702 551.9 767.36 564.03 767.36 564.03 740.85 564.03 728.9"/><polygon points="597.83 702 597.83 728.99 575.01 728.99 568.64 739.35 597.83 739.35 597.83 767.36 609.97 767.36 609.97 702 597.83 702"/><polygon points="433.61 767.36 445.56 767.36 445.56 717.05 433.61 724.4 433.61 767.36"/><rect x="433.61" y="702" width="11.95" height="11.36"/><polygon points="725.55 767.36 737.5 767.36 737.5 717.05 725.55 724.4 725.55 767.36"/><rect x="725.55" y="702" width="11.95" height="11.36"/><polygon points="655.81 728.9 655.81 702 643.86 702 643.86 767.36 655.81 767.36 655.81 740.85 655.81 728.9"/><polygon points="700.81 767.36 677.63 733.62 699.97 702 687.09 702 668.36 729.36 666.56 729.36 660.13 739.82 667.95 739.82 687.09 767.36 700.81 767.36"/></symbol><symbol id="logo-sub" viewBox="263 793 566 29"><path d="M269.1,821V794h11.38a16.45,16.45,0,0,1,7.62,1.7,12.51,12.51,0,0,1,5.13,4.74,14.48,14.48,0,0,1,0,14.13,12.51,12.51,0,0,1-5.13,4.74,16.45,16.45,0,0,1-7.62,1.7Zm3.86-3.36h7.29a12.45,12.45,0,0,0,5.81-1.27,9.29,9.29,0,0,0,3.8-3.57,11.14,11.14,0,0,0,0-10.63,9.31,9.31,0,0,0-3.8-3.55,12.45,12.45,0,0,0-5.81-1.27H273Z"/><path d="M319.1,821V794h19.06v3.36H323v20.29H338.7V821Zm3.51-12.08v-3.28h13.9v3.28Z"/><path d="M371,821.33a18.42,18.42,0,0,1-5.9-1,12.13,12.13,0,0,1-4.44-2.45l1.43-3a12.54,12.54,0,0,0,3.93,2.24,14.29,14.29,0,0,0,5,.89,11.26,11.26,0,0,0,3.82-.54,4.51,4.51,0,0,0,2.16-1.49,3.54,3.54,0,0,0,.7-2.14,3,3,0,0,0-.91-2.24,6.85,6.85,0,0,0-2.35-1.37,26.49,26.49,0,0,0-3.19-.9c-1.15-.26-2.32-.56-3.49-.91a15.67,15.67,0,0,1-3.2-1.33,6.62,6.62,0,0,1-2.34-2.18,6.39,6.39,0,0,1-.88-3.53,7,7,0,0,1,1.1-3.84,7.63,7.63,0,0,1,3.39-2.82,13.94,13.94,0,0,1,5.85-1.06,18.16,18.16,0,0,1,4.67.62,13,13,0,0,1,4,1.77L379,799.18a12.54,12.54,0,0,0-3.67-1.68,14.21,14.21,0,0,0-3.74-.52,10.26,10.26,0,0,0-3.75.58,4.64,4.64,0,0,0-2.14,1.54,3.71,3.71,0,0,0-.67,2.16,3,3,0,0,0,.9,2.28,6.42,6.42,0,0,0,2.36,1.35,32.33,32.33,0,0,0,3.18.91c1.16.27,2.32.57,3.49.9A15.42,15.42,0,0,1,378.2,808a6.62,6.62,0,0,1,2.33,2.16,6.2,6.2,0,0,1,.89,3.47,7,7,0,0,1-1.12,3.8,7.81,7.81,0,0,1-3.45,2.82A14.4,14.4,0,0,1,371,821.33Z"/><path d="M405.19,821V794H409v27Z"/><path d="M447.47,821.33a15.46,15.46,0,0,1-5.74-1,13.36,13.36,0,0,1-7.57-7.27,14.62,14.62,0,0,1,0-11,13.24,13.24,0,0,1,3-4.38,13.81,13.81,0,0,1,4.57-2.9,15.86,15.86,0,0,1,5.79-1,16.09,16.09,0,0,1,5.87,1,11.65,11.65,0,0,1,4.51,3.13l-2.39,2.39a10.65,10.65,0,0,0-3.61-2.37,12.2,12.2,0,0,0-8.53,0,10.11,10.11,0,0,0-3.43,2.16,9.61,9.61,0,0,0-2.24,3.3,11.16,11.16,0,0,0,0,8.25,9.88,9.88,0,0,0,2.24,3.32,10,10,0,0,0,3.41,2.18,11.56,11.56,0,0,0,4.29.77,12.84,12.84,0,0,0,4.15-.67A10.15,10.15,0,0,0,455.5,815l2.2,2.93a13.61,13.61,0,0,1-4.69,2.57A17.83,17.83,0,0,1,447.47,821.33Zm10.23-3.44-3.7-.5v-10h3.7Z"/><path d="M483.2,821V794h3.17l17.86,22.19h-1.66V794h3.86v27h-3.16L485.4,798.83h1.66V821Z"/><path d="M580.94,821.44l-15.17-15.08a21.33,21.33,0,0,1-2.12-2.42,8.24,8.24,0,0,1-1.12-2.06,6.24,6.24,0,0,1-.34-2,5.7,5.7,0,0,1,.9-3.19,6,6,0,0,1,2.55-2.12,9.13,9.13,0,0,1,3.84-.75,8.62,8.62,0,0,1,3.55.67,5.12,5.12,0,0,1,3.16,5,5.68,5.68,0,0,1-.75,2.86,8.73,8.73,0,0,1-2.41,2.54,31.79,31.79,0,0,1-4.48,2.67,23.25,23.25,0,0,0-3.62,2.21,7.22,7.22,0,0,0-1.88,2,4.47,4.47,0,0,0-.56,2.2,3.65,3.65,0,0,0,.76,2.26,4.86,4.86,0,0,0,2.12,1.52,8.61,8.61,0,0,0,3.18.54,9.65,9.65,0,0,0,4.67-1.12,9.25,9.25,0,0,0,3.49-3.36,16.31,16.31,0,0,0,2.07-5.55l3,1a17.58,17.58,0,0,1-2.64,6.6,12.73,12.73,0,0,1-4.62,4.13,13.14,13.14,0,0,1-6.17,1.43,12.5,12.5,0,0,1-4.86-.89A8.09,8.09,0,0,1,560.1,818a5.8,5.8,0,0,1-1.23-3.67,6.87,6.87,0,0,1,.81-3.31,9.67,9.67,0,0,1,2.58-2.92,29.47,29.47,0,0,1,4.67-2.91,35.17,35.17,0,0,0,3.69-2.16,7.44,7.44,0,0,0,1.89-1.76,3.16,3.16,0,0,0,.56-1.79,2.74,2.74,0,0,0-.93-2.14,3.82,3.82,0,0,0-2.66-.83,4.11,4.11,0,0,0-2.84.91,3,3,0,0,0-1,2.37,4,4,0,0,0,.25,1.41,5.58,5.58,0,0,0,.93,1.5,28.14,28.14,0,0,0,2,2.1L583,819Z"/><path d="M634.3,821V794h12.12q4.67,0,7.17,1.87A6,6,0,0,1,656.1,801a6.7,6.7,0,0,1-1,3.71,6.53,6.53,0,0,1-2.65,2.31,8,8,0,0,1-3.58.81l.69-1.15a9.76,9.76,0,0,1,4.09.81,6.67,6.67,0,0,1,2.82,2.37,6.86,6.86,0,0,1,1,3.88,6.29,6.29,0,0,1-2.61,5.38q-2.59,1.9-7.73,1.91Zm3.86-3.13H647a9.15,9.15,0,0,0,4.9-1.08,3.71,3.71,0,0,0,1.7-3.39,3.76,3.76,0,0,0-1.7-3.44,9.15,9.15,0,0,0-4.9-1.08h-9.22v-3.12h8.26a8.16,8.16,0,0,0,4.55-1.08,4.06,4.06,0,0,0,0-6.49,8.25,8.25,0,0,0-4.55-1.08h-7.91Z"/><path d="M692.83,821.33q-5.33,0-8.37-3.05t-3.05-8.91V794h3.86v15.2q0,4.51,2,6.6a7.36,7.36,0,0,0,5.61,2.08,7.45,7.45,0,0,0,5.66-2.08q2-2.09,2-6.6V794h3.74v15.36q0,5.86-3,8.91T692.83,821.33Z"/><path d="M730.3,821V794h3.86v27Z"/><path d="M760.4,821V794h3.85v23.65h14.63V821Z"/><path d="M801.45,821V794h11.38a16.45,16.45,0,0,1,7.62,1.7,12.51,12.51,0,0,1,5.13,4.74,14.48,14.48,0,0,1,0,14.13,12.51,12.51,0,0,1-5.13,4.74,16.45,16.45,0,0,1-7.62,1.7Zm3.86-3.36h7.29a12.45,12.45,0,0,0,5.81-1.27,9.29,9.29,0,0,0,3.8-3.57,11.14,11.14,0,0,0,0-10.63,9.31,9.31,0,0,0-3.8-3.55,12.45,12.45,0,0,0-5.81-1.27h-7.29Z"/></symbol></svg>
 <div class="loader" aria-hidden="true">
   <div class="loader-inner">
-    <svg class="mark" viewBox="20 0 760 880" fill="none"><path class="roof" d="M400 18 767 165V197L400 53Z" fill="#d98b78"/><path class="line" d="M767 203 400 59 50 188V453L258 538V382L400 338 740 454V717L400 855 35 706" stroke="currentColor" stroke-width="12" pathLength="1"/></svg>
-    <svg class="word" viewBox="42 37 1536 192" fill="currentColor"><path d="M42 37H69V205H160V37H188V205H307V229H42ZM279 37H307V197L279 172ZM399 37H427V190L554 37H584V229H556V77L431 229H399ZM675 37H702V205H793V37H821V205H940V229H675ZM912 37H940V197L912 172ZM1032 37H1059V148L1171 37H1208L1059 182V229H1032ZM1131 138 1212 229H1178L1113 157ZM1278 37H1306V66H1278ZM1306 77V229H1278V101ZM1398 37H1425V120H1550V37H1578V229H1550V144H1425V229H1398Z"/></svg>
-    <div class="sub">ДИЗАЙН І БУДІВНИЦТВО</div>
+    <svg class="mark" viewBox="352 206 388 430"><mask id="logo-draw" maskUnits="userSpaceOnUse" x="352" y="206" width="388" height="430"><path class="line" d="M740 305.5 546 228.9 371.7 294.4V425.6L474.2 468V391.5L546 368.6 715.1 427.2V558.6L546 627.3 352 549" fill="none" stroke="#fff" stroke-width="18" pathLength="1"/></mask><use class="roof" href="#logo-roof" x="352" y="206" width="388" height="430" fill="#ce8777"/><g mask="url(#logo-draw)"><use href="#logo-line" x="352" y="206" width="388" height="430" fill="currentColor"/></g></svg>
+    <svg class="word" fill="currentColor"><use href="#logo-word"/></svg>
+    <svg class="sub" fill="currentColor"><use href="#logo-sub"/></svg>
     <div class="bar"><i></i></div>
   </div>
 </div>
@@ -266,8 +257,8 @@
 <header>
   <div class="wrap">
     <a href="#" class="logo" aria-label="Шишкін — дизайн і будівництво">
-      <svg class="mark" viewBox="20 0 760 880" fill="none"><path class="roof" d="M400 18 767 165V197L400 53Z" fill="#d98b78"/><path class="line" d="M767 203 400 59 50 188V453L258 538V382L400 338 740 454V717L400 855 35 706" stroke="currentColor" stroke-width="26" pathLength="1"/></svg>
-      <span class="text"><svg class="word" viewBox="42 37 1536 192" fill="currentColor"><path d="M42 37H69V205H160V37H188V205H307V229H42ZM279 37H307V197L279 172ZM399 37H427V190L554 37H584V229H556V77L431 229H399ZM675 37H702V205H793V37H821V205H940V229H675ZM912 37H940V197L912 172ZM1032 37H1059V148L1171 37H1208L1059 182V229H1032ZM1131 138 1212 229H1178L1113 157ZM1278 37H1306V66H1278ZM1306 77V229H1278V101ZM1398 37H1425V120H1550V37H1578V229H1550V144H1425V229H1398Z"/></svg><span class="sub">ДИЗАЙН І БУДІВНИЦТВО</span></span>
+      <svg class="mark" viewBox="352 200 388 440"><use href="#logo-line" x="352" y="206" width="388" height="430" fill="currentColor" stroke="currentColor" stroke-width="5"/><use href="#logo-roof" x="352" y="203" width="388" height="430" fill="#ce8777" stroke="#ce8777" stroke-width="3"/></svg>
+      <span class="text"><svg class="word" fill="currentColor"><use href="#logo-word"/></svg><svg class="sub" fill="currentColor"><use href="#logo-sub"/></svg></span>
     </a>
     <nav>
       <a href="#services" data-i="nav.services"></a>
@@ -374,6 +365,7 @@
       <div class="links reveal">
         <a href="https://t.me/cosiness_des" target="_blank" rel="noopener">Telegram</a>
         <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener">Instagram</a>
+        <a>TikTok</a>
         <a href="tel:+380939325888" data-i="contact.phone" title="+380 93 932 58 88"></a>
       </div>
     </div>
@@ -404,19 +396,19 @@
       'brand': 'Шишкін', 'title': 'Шишкін — дизайн і будівництво', 'theme': 'Змінити тему', 'g.close': 'Закрити', 'g.prev': 'Попереднє фото', 'g.next': 'Наступне фото',
       'nav.services': 'Послуги', 'nav.projects': 'Проєкти', 'nav.process': 'Процес', 'nav.about': 'Про нас', 'nav.contact': 'Контакти',
       'cta.write': 'Написати', 'cta.consult': 'Отримати консультацію',
-      'hero.eyebrow': 'Дизайн&nbsp;— Проєктування&nbsp;— Реалізація під ключ',
-      'hero.title': 'Простір, у якому <em>затишно</em> жити',
+      'hero.eyebrow': 'Дизайн&nbsp;— Проєктування&nbsp;— Авторська реалізація',
+      'hero.title': 'Простір, у якому <em>хочеться</em> бути',
       's1.t': 'Дизайн інтерʼєру', 's1.p': 'Концепція, планування, підбір матеріалів і фотореалістичні візуалізації.',
       's2.t': 'Архітектурне проєктування', 's2.p': 'Проєкти будинків і приміщень з урахуванням сценаріїв життя.',
       's3.t': 'Технічні креслення', 's3.p': 'Повний комплект робочих креслень для будівельників і підрядників.',
-      's4.t': 'Реалізація під ключ', 's4.p': 'Комплектація, авторський нагляд і контроль до фінального результату.',
+      's4.t': 'Авторська реалізація', 's4.p': 'Комплектація, авторський нагляд і контроль до фінального результату.',
       'p1': 'Будинок зі світлими сходами', 'p2': 'Передпокій', 'p3': 'Multi Cook, Тбілісі', 'p4': 'Гардеробна система', 'p5': 'Multi Cook, зал', 'p6': 'Хол другого поверху',
       'p.priv': 'Приватний інтерʼєр', 'p.comm': 'Комерційний простір',
       'p.note': 'Більше проєктів — в Instagram @cosiness_des',
       'st1.t': 'Знайомство', 'st1.p': 'Обговорюємо спосіб життя, побажання та бюджет.',
       'st2.t': 'Концепція', 'st2.p': 'Планування, стиль, матеріали та візуалізації.',
       'st3.t': 'Креслення', 'st3.p': 'Детальний робочий проєкт для реалізації.',
-      'st4.t': 'Реалізація', 'st4.p': 'Комплектація та авторський нагляд до завершення.',
+      'st4.t': 'Реалізація', 'st4.p': 'Комплектація, ремонтні та будівельні роботи, авторський контроль до завершення.',
       'about.title': 'Створюємо інтерʼєри, у які хочеться повертатися',
       'about.p1': 'Шишкін — студія дизайну та будівництва. Ми проєктуємо простори, що поєднують естетику, функціональність і комфорт щоденного життя.',
       'about.p2': 'Беремо на себе всі етапи: від ідеї та креслень до реалізації, щоб ви могли зосередитися на результаті.',
@@ -427,19 +419,19 @@
       'brand': 'Шишкин', 'title': 'Шишкин — дизайн и строительство', 'theme': 'Сменить тему', 'g.close': 'Закрыть', 'g.prev': 'Предыдущее фото', 'g.next': 'Следующее фото',
       'nav.services': 'Услуги', 'nav.projects': 'Проекты', 'nav.process': 'Процесс', 'nav.about': 'О нас', 'nav.contact': 'Контакты',
       'cta.write': 'Написать', 'cta.consult': 'Получить консультацию',
-      'hero.eyebrow': 'Дизайн&nbsp;— Проектирование&nbsp;— Реализация под ключ',
-      'hero.title': 'Пространство, в котором <em>уютно</em> жить',
+      'hero.eyebrow': 'Дизайн&nbsp;— Проектирование&nbsp;— Авторская реализация',
+      'hero.title': 'Пространство, в котором <em>хочется</em> находиться',
       's1.t': 'Дизайн интерьера', 's1.p': 'Концепция, планировка, подбор материалов и фотореалистичные визуализации.',
       's2.t': 'Архитектурное проектирование', 's2.p': 'Проекты домов и помещений с учётом сценариев жизни.',
       's3.t': 'Технические чертежи', 's3.p': 'Полный комплект рабочих чертежей для строителей и подрядчиков.',
-      's4.t': 'Реализация под ключ', 's4.p': 'Комплектация, авторский надзор и контроль до финального результата.',
+      's4.t': 'Авторская реализация', 's4.p': 'Комплектация, авторский надзор и контроль до финального результата.',
       'p1': 'Дом со светлой лестницей', 'p2': 'Прихожая', 'p3': 'Multi Cook, Тбилиси', 'p4': 'Гардеробная система', 'p5': 'Multi Cook, зал', 'p6': 'Холл второго этажа',
       'p.priv': 'Частный интерьер', 'p.comm': 'Коммерческое пространство',
       'p.note': 'Больше проектов — в Instagram @cosiness_des',
       'st1.t': 'Знакомство', 'st1.p': 'Обсуждаем образ жизни, пожелания и бюджет.',
       'st2.t': 'Концепция', 'st2.p': 'Планировка, стиль, материалы и визуализации.',
       'st3.t': 'Чертежи', 'st3.p': 'Детальный рабочий проект для реализации.',
-      'st4.t': 'Реализация', 'st4.p': 'Комплектация и авторский надзор до завершения.',
+      'st4.t': 'Реализация', 'st4.p': 'Комплектация, ремонтные и строительные работы, авторский контроль до завершения.',
       'about.title': 'Создаём интерьеры, в которые хочется возвращаться',
       'about.p1': 'Шишкин — студия дизайна и строительства. Мы проектируем пространства, где сочетаются эстетика, функциональность и комфорт каждого дня.',
       'about.p2': 'Берём на себя все этапы: от идеи и чертежей до реализации, чтобы вы могли сосредоточиться на результате.',
@@ -447,47 +439,47 @@
       'contact.title': 'Расскажите о своём пространстве', 'contact.phone': 'Телефон', 'footer.top': 'Наверх ↑', 'footer.credit': 'Разработка сайта — <a href="https://www.linkedin.com/in/denys-levshenkov-bb20b7110/" target="_blank" rel="noopener">Denys Levshenkov</a>'
     },
     en: {
-      'brand': 'Shyshkin', 'title': 'Shyshkin — design and construction', 'theme': 'Switch theme', 'g.close': 'Close', 'g.prev': 'Previous photo', 'g.next': 'Next photo',
+      'brand': 'Shishkin', 'title': 'Shishkin — design and construction', 'theme': 'Switch theme', 'g.close': 'Close', 'g.prev': 'Previous photo', 'g.next': 'Next photo',
       'nav.services': 'Services', 'nav.projects': 'Projects', 'nav.process': 'Process', 'nav.about': 'About', 'nav.contact': 'Contact',
       'cta.write': 'Get in touch', 'cta.consult': 'Book a consultation',
-      'hero.eyebrow': 'Design&nbsp;— Architecture&nbsp;— Turnkey delivery',
-      'hero.title': 'Spaces that feel <em>cosy</em> to live in',
+      'hero.eyebrow': 'Design&nbsp;— Architecture&nbsp;— Design-led build',
+      'hero.title': 'Spaces you <em>want</em> to be in',
       's1.t': 'Interior design', 's1.p': 'Concept, layout, material selection and photorealistic visualisations.',
       's2.t': 'Architectural design', 's2.p': 'Houses and spaces planned around the way you live.',
       's3.t': 'Technical drawings', 's3.p': 'A complete set of working drawings for builders and contractors.',
-      's4.t': 'Turnkey delivery', 's4.p': 'Procurement, design supervision and control through to the final result.',
+      's4.t': 'Design-led build', 's4.p': 'Procurement, design supervision and control through to the final result.',
       'p1': 'House with a lit staircase', 'p2': 'Entrance hall', 'p3': 'Multi Cook, Tbilisi', 'p4': 'Wardrobe wall', 'p5': 'Multi Cook, sales floor', 'p6': 'Upstairs landing',
       'p.priv': 'Private interior', 'p.comm': 'Commercial space',
       'p.note': 'More projects on Instagram @cosiness_des',
       'st1.t': 'Brief', 'st1.p': 'We talk about your lifestyle, wishes and budget.',
       'st2.t': 'Concept', 'st2.p': 'Layout, style, materials and visualisations.',
       'st3.t': 'Drawings', 'st3.p': 'A detailed working project ready to build.',
-      'st4.t': 'Delivery', 'st4.p': 'Procurement and supervision until it is done.',
+      'st4.t': 'Delivery', 'st4.p': 'Procurement, renovation and construction work, and design supervision through to completion.',
       'about.title': 'Interiors you want to come back to',
-      'about.p1': 'Shyshkin is a design and construction studio. We design spaces that bring together aesthetics, function and everyday ease.',
+      'about.p1': 'Shishkin is a design and construction studio. We design spaces that bring together aesthetics, function and everyday ease.',
       'about.p2': 'We handle every stage, from idea and drawings to delivery, so you can focus on the result.',
       'stat.followers': 'on Instagram', 'stat.services': 'disciplines',
       'contact.title': 'Tell us about your space', 'contact.phone': 'Phone', 'footer.top': 'Back to top ↑', 'footer.credit': 'Website by <a href="https://www.linkedin.com/in/denys-levshenkov-bb20b7110/" target="_blank" rel="noopener">Denys Levshenkov</a>'
     },
     pl: {
-      'brand': 'Shyshkin', 'title': 'Shyshkin — projektowanie i budowa', 'theme': 'Zmień motyw', 'g.close': 'Zamknij', 'g.prev': 'Poprzednie zdjęcie', 'g.next': 'Następne zdjęcie',
+      'brand': 'Shishkin', 'title': 'Shishkin — projektowanie i budowa', 'theme': 'Zmień motyw', 'g.close': 'Zamknij', 'g.prev': 'Poprzednie zdjęcie', 'g.next': 'Następne zdjęcie',
       'nav.services': 'Usługi', 'nav.projects': 'Projekty', 'nav.process': 'Proces', 'nav.about': 'O nas', 'nav.contact': 'Kontakt',
       'cta.write': 'Napisz do nas', 'cta.consult': 'Umów konsultację',
-      'hero.eyebrow': 'Design&nbsp;— Projektowanie&nbsp;— Realizacja pod klucz',
-      'hero.title': 'Przestrzeń, w&nbsp;której żyje się <em>przytulnie</em>',
+      'hero.eyebrow': 'Design&nbsp;— Projektowanie&nbsp;— Autorska realizacja',
+      'hero.title': 'Przestrzeń, w&nbsp;której <em>chce się</em> być',
       's1.t': 'Projektowanie wnętrz', 's1.p': 'Koncepcja, układ funkcjonalny, dobór materiałów i fotorealistyczne wizualizacje.',
       's2.t': 'Projektowanie architektoniczne', 's2.p': 'Projekty domów i lokali dopasowane do codziennego życia.',
       's3.t': 'Rysunki techniczne', 's3.p': 'Komplet rysunków wykonawczych dla ekip budowlanych i podwykonawców.',
-      's4.t': 'Realizacja pod klucz', 's4.p': 'Zamówienia, nadzór autorski i kontrola aż do końcowego efektu.',
+      's4.t': 'Autorska realizacja', 's4.p': 'Zamówienia, nadzór autorski i kontrola aż do końcowego efektu.',
       'p1': 'Dom z podświetlanymi schodami', 'p2': 'Przedpokój', 'p3': 'Multi Cook, Tbilisi', 'p4': 'Zabudowa garderoby', 'p5': 'Multi Cook, sala sprzedaży', 'p6': 'Hol na piętrze',
       'p.priv': 'Wnętrze prywatne', 'p.comm': 'Przestrzeń komercyjna',
       'p.note': 'Więcej projektów na Instagramie @cosiness_des',
       'st1.t': 'Rozmowa', 'st1.p': 'Omawiamy styl życia, oczekiwania i budżet.',
       'st2.t': 'Koncepcja', 'st2.p': 'Układ, styl, materiały i wizualizacje.',
       'st3.t': 'Rysunki', 'st3.p': 'Szczegółowy projekt wykonawczy gotowy do realizacji.',
-      'st4.t': 'Realizacja', 'st4.p': 'Zamówienia i nadzór autorski aż do zakończenia prac.',
+      'st4.t': 'Realizacja', 'st4.p': 'Zamówienia, prace remontowe i budowlane oraz nadzór autorski aż do zakończenia.',
       'about.title': 'Tworzymy wnętrza, do których chce się wracać',
-      'about.p1': 'Shyshkin to studio projektowe i budowlane. Projektujemy przestrzenie, które łączą estetykę, funkcjonalność i komfort codziennego życia.',
+      'about.p1': 'Shishkin to studio projektowe i budowlane. Projektujemy przestrzenie, które łączą estetykę, funkcjonalność i komfort codziennego życia.',
       'about.p2': 'Zajmujemy się każdym etapem, od pomysłu i rysunków po realizację, a Ty możesz skupić się na efekcie.',
       'stat.followers': 'na Instagramie', 'stat.services': 'obszary działalności',
       'contact.title': 'Opowiedz nam o swojej przestrzeni', 'contact.phone': 'Telefon', 'footer.top': 'Do góry ↑', 'footer.credit': 'Wykonanie strony — <a href="https://www.linkedin.com/in/denys-levshenkov-bb20b7110/" target="_blank" rel="noopener">Denys Levshenkov</a>'
@@ -558,14 +550,15 @@
     const img = track.children[target]
     const near = Math.abs(target - current) < 4
     load(target)
-    track.scrollTo({ left: img.offsetLeft - (track.clientWidth - img.offsetWidth) / 2, behavior: near && !calm.matches ? 'smooth' : 'instant' })
+    track.scrollTo({ top: img.offsetTop - (track.clientHeight - img.offsetHeight) / 2, behavior: near && !calm.matches ? 'smooth' : 'instant' })
   }
   track.addEventListener('scroll', () => {
     if (photos.length < 2 || !gallery.open) return
-    const step = track.children[1].offsetLeft - track.children[0].offsetLeft
     clearTimeout(settle)
     settle = setTimeout(() => { target = current }, 150)
-    const i = Math.min(photos.length - 1, Math.max(0, Math.round(track.scrollLeft / step)))
+    const middle = track.scrollTop + track.clientHeight / 2
+    const offsets = [...track.children].map(img => Math.abs(img.offsetTop + img.offsetHeight / 2 - middle))
+    const i = offsets.indexOf(Math.min(...offsets))
     if (i !== current) mark(i)
   }, { passive: true })
   const openProject = project => {
@@ -584,17 +577,33 @@
   gallery.querySelector('.g-next').addEventListener('click', () => show(target + 1))
   gallery.addEventListener('close', () => track.replaceChildren())
   gallery.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    const step = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key]
+    if (!step) return
     e.preventDefault()
-    show(target + (e.key === 'ArrowRight' ? 1 : -1))
+    show(target + step)
   })
+  let wheelAt = 0, wheelSize = 0, turnedAt = 0
+  gallery.querySelector('.g-stage').addEventListener('wheel', e => {
+    if (e.ctrlKey) return
+    e.preventDefault()
+    const now = performance.now()
+    const size = Math.abs(e.deltaY) * (e.deltaMode ? 40 : 1)
+    const fresh = now - wheelAt > 150 || size > wheelSize * 1.2 || (size === wheelSize && size >= 50)
+    wheelAt = now
+    wheelSize = size
+    if (!fresh || size < 4 || now - turnedAt < 400) return
+    const next = target + Math.sign(e.deltaY)
+    if (next < 0 || next >= photos.length) return
+    turnedAt = now
+    show(next)
+  }, { passive: false })
 
-  const makeTile = (project, i) => {
+  const makeTile = project => {
     const tile = document.createElement('button')
     tile.className = 'tile reveal'
     tile.innerHTML = '<img alt="" loading="lazy"><div class="cap"><b></b><span></span></div>'
     const img = tile.querySelector('img')
-    img.sizes = i ? '(max-width: 560px) 100vw, 700px' : '(max-width: 1240px) 100vw, 1240px'
+    img.sizes = '(max-width: 1240px) 100vw, 1240px'
     img.srcset = [700, 1100, 1600].map(w => `${photo(project.cover, w)} ${w}w`).join(', ')
     img.src = photo(project.cover, 1100)
     if (project.spot) img.style.objectPosition = `${project.spot.x * 100}% ${project.spot.y * 100}%`
@@ -606,7 +615,7 @@
     .then(({ result }) => {
       if (!result.length) return
       projects = result
-      const tiles = projects.map(makeTile)
+      const tiles = projects.map(project => makeTile(project))
       document.querySelector('.projects').replaceChildren(...tiles)
       labelTiles()
       tiles.forEach(tile => io.observe(tile))
