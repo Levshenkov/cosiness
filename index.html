@@ -127,32 +127,23 @@
   .credit a:hover { color: var(--accent); border-color: var(--accent); }
 
   .gallery { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: #0c0c0e; }
-  .gallery[open] { display: grid; grid-template-rows: auto 1fr auto; }
+  .gallery[open] { display: grid; }
   .gallery::backdrop { background: none; }
-  .gallery button { background: none; border: 0; color: var(--nav); cursor: pointer; font: inherit; width: 48px; height: 48px; display: grid; place-items: center; transition: color .3s; }
+  .gallery button { background: rgba(12,12,14,.5); border: 0; border-radius: 50%; color: var(--nav); cursor: pointer; font: inherit; width: 48px; height: 48px; display: grid; place-items: center; transition: color .3s; }
   .gallery button:hover { color: var(--accent); }
   .gallery button:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
   .gallery svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-  .g-top, .g-foot { padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-  .g-count { font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .g-top { position: absolute; inset: 0 0 auto; z-index: 1; pointer-events: none; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .g-count { font-size: 12px; letter-spacing: .2em; color: #ecebe6; padding: 8px 14px; border-radius: 20px; background: rgba(12,12,14,.5); }
+  .g-top button { pointer-events: auto; }
   .g-stage { position: relative; min-height: 0; }
   .g-track { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 24px; overflow: hidden auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; container-type: size; }
   .g-track::-webkit-scrollbar { display: none; }
-  .g-track img { flex: none; width: 100%; height: 100cqh; object-fit: contain; padding: 0 84px; scroll-snap-align: center; scroll-snap-stop: always; }
+  .g-track img { flex: none; width: 100%; height: 100cqh; object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; }
   .g-stage button { position: absolute; right: 18px; }
   .g-stage svg { transform: rotate(90deg); }
-  .g-prev { bottom: 50%; } .g-next { top: 50%; }
-  .g-foot { align-items: baseline; padding: 22px 40px 28px; max-height: 30vh; overflow: auto; }
-  .g-foot b { display: block; font-family: var(--serif); font-weight: 300; font-size: 30px; line-height: 1.2; }
-  .g-foot p { color: rgba(236,235,230,.7); max-width: 70ch; margin-top: 8px; white-space: pre-line; }
-  .g-foot p:empty { display: none; }
-  .g-foot span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .g-prev { bottom: calc(50% + 5px); } .g-next { top: calc(50% + 5px); }
   .gallery.single .g-stage button, .gallery.single .g-count { visibility: hidden; }
-  @media (min-width: 561px) {
-    .g-foot { flex-direction: column; align-items: center; text-align: center; }
-    .g-foot span { position: absolute; top: 38px; left: 50%; transform: translate(-50%, -50%); }
-    .g-foot p { margin-inline: auto; text-wrap: balance; }
-  }
   body:has(.gallery[open]) { overflow: hidden; }
 
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
@@ -210,14 +201,11 @@
     .stats b { font-size: 38px; }
     .about p { font-size: 16px; }
     .links { flex-direction: column; gap: 22px; }
-    .g-top { padding: 8px 10px 8px 20px; }
+    .g-top { padding: 8px 10px; }
     .g-track { gap: 10px; bottom: 76px; }
-    .g-track img { padding: 0; }
     .gallery.single .g-track { bottom: 0; }
     .g-stage button { top: auto; right: auto; bottom: 12px; border: 1px solid rgba(236,235,230,.3); border-radius: 50%; }
     .g-prev { left: calc(50% - 58px); } .g-next { left: calc(50% + 10px); }
-    .g-foot { flex-direction: column; gap: 8px; padding: 18px 20px 28px; }
-    .g-foot b { font-size: 26px; }
     footer .wrap { flex-direction: column; }
   }
 
@@ -364,6 +352,7 @@
       <h2 class="reveal" data-i="contact.title"></h2>
       <div class="links reveal">
         <a href="https://t.me/cosiness_des" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://wa.me/380939325888" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener">Instagram</a>
         <a>TikTok</a>
         <a href="tel:+380939325888" data-i="contact.phone" title="+380 93 932 58 88"></a>
@@ -379,7 +368,6 @@
     <button class="g-prev"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
     <button class="g-next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
   </div>
-  <div class="g-foot"><div><b></b><p></p></div><span></span></div>
 </dialog>
 
 <footer>
@@ -401,7 +389,7 @@
       's1.t': 'Дизайн інтерʼєру', 's1.p': 'Концепція, планування, підбір матеріалів і фотореалістичні візуалізації.',
       's2.t': 'Архітектурне проєктування', 's2.p': 'Проєкти будинків і приміщень з урахуванням сценаріїв життя.',
       's3.t': 'Технічні креслення', 's3.p': 'Повний комплект робочих креслень для будівельників і підрядників.',
-      's4.t': 'Авторська реалізація', 's4.p': 'Комплектація, авторський нагляд і контроль до фінального результату.',
+      's4.t': 'Авторська реалізація', 's4.p': 'Ремонт, будівництво, авторський контроль, закупівля матеріалів, меблювання.',
       'p1': 'Будинок зі світлими сходами', 'p2': 'Передпокій', 'p3': 'Multi Cook, Тбілісі', 'p4': 'Гардеробна система', 'p5': 'Multi Cook, зал', 'p6': 'Хол другого поверху',
       'p.priv': 'Приватний інтерʼєр', 'p.comm': 'Комерційний простір',
       'p.note': 'Більше проєктів — в Instagram @cosiness_des',
@@ -424,7 +412,7 @@
       's1.t': 'Дизайн интерьера', 's1.p': 'Концепция, планировка, подбор материалов и фотореалистичные визуализации.',
       's2.t': 'Архитектурное проектирование', 's2.p': 'Проекты домов и помещений с учётом сценариев жизни.',
       's3.t': 'Технические чертежи', 's3.p': 'Полный комплект рабочих чертежей для строителей и подрядчиков.',
-      's4.t': 'Авторская реализация', 's4.p': 'Комплектация, авторский надзор и контроль до финального результата.',
+      's4.t': 'Авторская реализация', 's4.p': 'Ремонт, строительство, авторский контроль, закупка материалов, меблирование.',
       'p1': 'Дом со светлой лестницей', 'p2': 'Прихожая', 'p3': 'Multi Cook, Тбилиси', 'p4': 'Гардеробная система', 'p5': 'Multi Cook, зал', 'p6': 'Холл второго этажа',
       'p.priv': 'Частный интерьер', 'p.comm': 'Коммерческое пространство',
       'p.note': 'Больше проектов — в Instagram @cosiness_des',
@@ -447,7 +435,7 @@
       's1.t': 'Interior design', 's1.p': 'Concept, layout, material selection and photorealistic visualisations.',
       's2.t': 'Architectural design', 's2.p': 'Houses and spaces planned around the way you live.',
       's3.t': 'Technical drawings', 's3.p': 'A complete set of working drawings for builders and contractors.',
-      's4.t': 'Design-led build', 's4.p': 'Procurement, design supervision and control through to the final result.',
+      's4.t': 'Design-led build', 's4.p': 'Renovation, construction, design supervision, material procurement, furnishing.',
       'p1': 'House with a lit staircase', 'p2': 'Entrance hall', 'p3': 'Multi Cook, Tbilisi', 'p4': 'Wardrobe wall', 'p5': 'Multi Cook, sales floor', 'p6': 'Upstairs landing',
       'p.priv': 'Private interior', 'p.comm': 'Commercial space',
       'p.note': 'More projects on Instagram @cosiness_des',
@@ -470,7 +458,7 @@
       's1.t': 'Projektowanie wnętrz', 's1.p': 'Koncepcja, układ funkcjonalny, dobór materiałów i fotorealistyczne wizualizacje.',
       's2.t': 'Projektowanie architektoniczne', 's2.p': 'Projekty domów i lokali dopasowane do codziennego życia.',
       's3.t': 'Rysunki techniczne', 's3.p': 'Komplet rysunków wykonawczych dla ekip budowlanych i podwykonawców.',
-      's4.t': 'Autorska realizacja', 's4.p': 'Zamówienia, nadzór autorski i kontrola aż do końcowego efektu.',
+      's4.t': 'Autorska realizacja', 's4.p': 'Remont, budowa, nadzór autorski, zakup materiałów, umeblowanie.',
       'p1': 'Dom z podświetlanymi schodami', 'p2': 'Przedpokój', 'p3': 'Multi Cook, Tbilisi', 'p4': 'Zabudowa garderoby', 'p5': 'Multi Cook, sala sprzedaży', 'p6': 'Hol na piętrze',
       'p.priv': 'Wnętrze prywatne', 'p.comm': 'Przestrzeń komercyjna',
       'p.note': 'Więcej projektów na Instagramie @cosiness_des',
@@ -564,9 +552,7 @@
   const openProject = project => {
     photos = [project.cover, ...(project.gallery ?? []).filter(url => url && url !== project.cover)]
     gallery.classList.toggle('single', photos.length < 2)
-    gallery.querySelector('.g-foot b').textContent = text(project.title)
-    gallery.querySelector('.g-foot p').textContent = text(project.description)
-    gallery.querySelector('.g-foot span').textContent = kind(project)
+    gallery.ariaLabel = text(project.title)
     track.replaceChildren(...photos.map(() => Object.assign(document.createElement('img'), { alt: '' })))
     gallery.showModal()
     mark(0)
