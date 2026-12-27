@@ -1,6 +1,6 @@
 # Шишкін
 
-Landing page for an interior design studio: https://levshenkov.github.io/cosiness/
+Landing page for an interior design studio: https://shishkin.eu/
 
 This is a personal hobby project, made for a friend and not for profit.
 
