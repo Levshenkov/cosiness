@@ -193,7 +193,10 @@
     .logo .sub { width: 118px; height: 6px; }
     .services { grid-template-columns: 1fr; }
     .service, .service + .service { padding: 28px 0; border-left: 0; }
-    .tile { min-height: 420px; }
+    .tile { width: 100%; min-height: 0; aspect-ratio: var(--ratio, 4 / 5); padding: 16px 18px; }
+    .tile .cap { flex-direction: column; gap: 6px; }
+    .tile .cap b { font-size: 22px; line-height: 1.15; }
+    .tile .cap span { font-size: 10px; }
     .steps { grid-template-columns: 1fr; border-left: 0; row-gap: 0; }
     .step { border-right: 0; border-top: 1px solid var(--line); padding: 30px 0; display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; }
     .step .num { font-size: 40px; margin: 0; grid-row: span 2; }
@@ -592,6 +595,8 @@
     img.sizes = '(max-width: 1240px) 100vw, 1240px'
     img.srcset = [700, 1100, 1600].map(w => `${photo(project.cover, w)} ${w}w`).join(', ')
     img.src = photo(project.cover, 1100)
+    const size = project.cover.match(/-(\d+)x(\d+)\./)
+    if (size) tile.style.setProperty('--ratio', `${size[1]} / ${size[2]}`)
     if (project.spot) img.style.objectPosition = `${project.spot.x * 100}% ${project.spot.y * 100}%`
     tile.addEventListener('click', () => openProject(project))
     return tile
