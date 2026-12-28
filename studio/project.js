@@ -26,12 +26,11 @@ export const project = defineType({
     translated('title', 'Назва', 'string', { required: true, columns: 2 }),
     defineField({
       name: 'kind',
-      title: 'Тип',
+      title: 'Сторінка на сайті',
       type: 'string',
       options: {
         layout: 'radio',
-        direction: 'horizontal',
-        list: [{ title: 'Приватний інтерʼєр', value: 'private' }, { title: 'Комерційний простір', value: 'commercial' }]
+        list: [{ title: 'Житлова архітектура та інтерʼєри', value: 'private' }, { title: 'Громадська архітектура та інтерʼєри', value: 'commercial' }]
       },
       validation: rule => rule.required()
     }),
@@ -65,7 +64,7 @@ export const project = defineType({
     select: { title: 'title.uk', kind: 'kind', order: 'order', media: 'cover' },
     prepare: ({ title, kind, order, media }) => ({
       title,
-      subtitle: `${order ?? '—'} · ${kind === 'commercial' ? 'Комерційний простір' : 'Приватний інтерʼєр'}`,
+      subtitle: `${order ?? '—'} · ${kind === 'commercial' ? 'Громадська архітектура та інтерʼєри' : 'Житлова архітектура та інтерʼєри'}`,
       media
     })
   }

@@ -6,7 +6,7 @@
 <title>Шишкін — дизайн і будівництво</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#101113">
 <script>if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'</script>
 <style>
@@ -21,8 +21,6 @@
     --nav: rgba(236,235,230,.78);
     --dim: rgba(236,235,230,.55);
     color-scheme: dark;
-    --serif: 'Cormorant Garamond', Georgia, serif;
-    --sans: 'Jost', system-ui, sans-serif;
   }
   :root[data-theme="light"] {
     --bg: #f5f1ea;
@@ -39,7 +37,7 @@
   .hero, .tile, .gallery { color: var(--fg); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { overflow-x: hidden; background: var(--bg); color: var(--fg); font-family: var(--sans); font-weight: 300; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body { overflow-x: hidden; background: var(--bg); color: var(--fg); font-family: Montserrat, Arial, sans-serif; font-weight: 400; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
 
@@ -50,10 +48,10 @@
   .logo .text { display: flex; flex-direction: column; gap: 7px; }
   .logo .word { width: 140px; height: 17px; }
   .logo .sub { width: 140px; height: 7.2px; }
-  nav { display: flex; gap: 32px; font-size: 12px; text-transform: uppercase; letter-spacing: .16em; color: var(--nav); }
+  nav { display: flex; gap: 30px; font-size: 14px; font-weight: 600; color: var(--nav); }
   nav a:hover { color: var(--fg); }
   .right { display: flex; align-items: center; gap: 22px; }
-  .lang { display: flex; gap: 2px; font-size: 11px; letter-spacing: .14em; }
+  .lang { display: flex; gap: 2px; font-size: 12px; font-weight: 600; }
   .lang button { background: none; border: 0; color: var(--dim); font: inherit; letter-spacing: inherit; padding: 6px 7px; cursor: pointer; transition: color .3s; }
   .lang button:hover { color: var(--fg); }
   .lang button.on { color: var(--accent); }
@@ -62,7 +60,7 @@
   .theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .theme .moon, [data-theme="light"] .theme .sun { display: none; }
   [data-theme="light"] .theme .moon { display: block; }
-  .btn { display: inline-block; border: 1px solid var(--fg); padding: 12px 24px; font-size: 11px; text-transform: uppercase; letter-spacing: .18em; transition: background .3s, color .3s; white-space: nowrap; }
+  .btn { display: inline-block; border: 1px solid var(--fg); padding: 12px 24px; font-size: 13px; font-weight: 600; transition: background .3s, color .3s; white-space: nowrap; }
   .btn:hover { background: var(--fg); color: var(--bg); }
   .burger { display: none; width: 40px; height: 40px; background: none; border: 0; cursor: pointer; position: relative; }
   .burger span { position: absolute; left: 9px; right: 9px; height: 1px; background: var(--fg); transition: transform .3s, top .3s; }
@@ -76,50 +74,58 @@
   .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
   .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,.5) 0%, rgba(10,10,11,.52) 65%, rgba(16,17,19,.82) 100%); }
   .hero .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-  h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(46px, 6.4vw, 100px); line-height: 1.04; letter-spacing: -.01em; max-width: 14ch; }
-  h1 em { color: var(--accent); }
-  .eyebrow { font-size: 14px; text-transform: uppercase; letter-spacing: .22em; margin-top: 30px; font-weight: 400; text-wrap: balance; }
-  .hero .btn { margin-top: 56px; padding: 19px 44px; font-size: 13px; }
+  h1 { font-weight: 700; font-size: clamp(34px, 3.7vw, 62px); line-height: 1.14; text-transform: uppercase; max-width: 20ch; text-wrap: balance; }
+  h1 em { color: var(--accent); font-style: normal; }
+  .eyebrow { font-size: 18px; margin-top: 26px; font-weight: 400; text-wrap: balance; }
+  .hero .btn { margin-top: 56px; padding: 19px 44px; font-size: 15px; }
 
   section { padding: 140px 0; border-top: 1px solid var(--line); }
-  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .26em; color: var(--muted); margin-bottom: 56px; }
-  h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.1; max-width: 18ch; }
+  .label { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 56px; }
+  h2 { font-weight: 700; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.18; text-transform: uppercase; max-width: 20ch; }
 
   .services { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
   .service { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; padding: 36px 28px 40px 0; border-bottom: 1px solid var(--line); }
   .service + .service { padding-left: 28px; border-left: 1px solid var(--line); }
-  .service h3 { font-family: var(--serif); font-weight: 300; font-size: 30px; line-height: 1.15; margin-bottom: 16px; }
-  .service p { color: var(--muted); font-size: 15px; letter-spacing: .01em; line-height: 1.7; }
+  .service h3 { font-weight: 700; font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; margin-bottom: 16px; }
+  .service p { color: var(--muted); font-size: 15px; line-height: 1.65; }
 
-  .projects { display: grid; gap: 20px; }
-  .tile { border: 0; font: inherit; text-align: left; cursor: pointer; position: relative; overflow: hidden; background: var(--bg2); min-height: 640px; display: flex; align-items: flex-end; padding: 26px; }
+  .cats, .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .tile { border: 0; font: inherit; text-align: left; cursor: pointer; position: relative; overflow: hidden; background: var(--bg2); height: clamp(420px, 34vw, 720px); display: flex; align-items: flex-end; padding: 28px 32px; }
   .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s ease, filter .6s; filter: brightness(.88); }
   .tile:hover img { transform: scale(1.05); filter: brightness(1); }
-  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10,10,11,.75)); }
-  .tile .cap { position: relative; z-index: 1; display: flex; justify-content: space-between; width: 100%; align-items: baseline; gap: 16px; }
-  .tile .cap b { font-family: var(--serif); font-weight: 300; font-size: 26px; }
-  .tile .cap span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(236,235,230,.75); white-space: nowrap; }
-  .note { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(10,10,11,.82)); }
+  .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
+  .tile b { position: relative; z-index: 1; font-weight: 600; font-size: 19px; line-height: 1.3; }
+  .cats .tile { height: clamp(460px, 40vw, 820px); }
+  .cats .tile b { font-weight: 700; font-size: clamp(22px, 2vw, 32px); line-height: 1.2; max-width: 15ch; }
+  .projects .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .catalog { display: none; padding-top: 78px; }
+  .in-catalog .catalog { display: block; }
+  .in-catalog main { display: none; }
+  .catalog .wrap { padding-top: 64px; padding-bottom: 48px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; }
+  .other { font-size: 14px; font-weight: 600; color: var(--muted); max-width: 28ch; transition: color .3s; }
+  .other:hover { color: var(--accent); }
+  .note { margin-top: 24px; font-size: 14px; color: var(--muted); }
 
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid var(--line); }
   .step { padding: 0 28px 8px; border-right: 1px solid var(--line); }
-  .num { font-family: var(--serif); font-size: 56px; color: var(--accent); line-height: 1; margin-bottom: 40px; }
-  .step h3 { font-weight: 300; font-size: 14px; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 14px; }
+  .num { font-weight: 700; font-size: 44px; color: var(--accent); line-height: 1; margin-bottom: 40px; }
+  .step h3 { font-weight: 700; font-size: 17px; margin-bottom: 14px; }
   .step p { color: var(--muted); font-size: 15px; }
 
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
-  .about p { color: var(--muted); font-size: 17px; }
+  .about p { color: var(--muted); font-size: 16px; }
   .about p + p { margin-top: 18px; }
   .stats { display: flex; gap: 56px; margin-top: 48px; }
-  .stats b { display: block; font-family: var(--serif); font-weight: 300; font-size: 48px; color: var(--fg); line-height: 1; }
-  .stats span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+  .stats b { display: block; font-weight: 700; font-size: 38px; margin-bottom: 8px; color: var(--fg); line-height: 1; }
+  .stats span { font-size: 14px; }
 
-  .contact h2 { max-width: 14ch; margin-bottom: 56px; }
-  .links { display: flex; gap: 40px; flex-wrap: wrap; font-size: 13px; text-transform: uppercase; letter-spacing: .16em; }
+  .contact h2 { max-width: 18ch; margin-bottom: 56px; }
+  .links { display: flex; gap: 40px; flex-wrap: wrap; font-size: 15px; font-weight: 600; }
   .links a { border-bottom: 1px solid var(--line); padding-bottom: 6px; transition: border-color .3s; }
   .links a:hover { border-color: var(--fg); }
 
-  footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 12px; color: var(--muted); letter-spacing: .1em; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 12px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; gap: 12px; }
   .credit { opacity: .6; transition: opacity .3s, color .3s; }
   .credit:hover { opacity: 1; }
@@ -134,7 +140,7 @@
   .gallery button:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
   .gallery svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
   .g-top { position: absolute; inset: 0 0 auto; z-index: 1; pointer-events: none; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-  .g-count { font-size: 12px; letter-spacing: .2em; color: #ecebe6; padding: 8px 14px; border-radius: 20px; background: rgba(12,12,14,.5); }
+  .g-count { font-size: 12px; font-weight: 600; color: #ecebe6; padding: 8px 14px; border-radius: 20px; background: rgba(12,12,14,.5); }
   .g-top button { pointer-events: auto; }
   .g-stage { position: relative; min-height: 0; }
   .g-track { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 24px; overflow: hidden auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; container-type: size; }
@@ -164,22 +170,23 @@
     header .wrap { height: 66px; }
     nav, header .btn { display: none; }
     .burger { display: block; }
-    .mobile-menu { display: flex; flex-direction: column; justify-content: center; gap: 22px; position: fixed; inset: 0; z-index: 9; padding: 0 22px; background: var(--bg); font-family: var(--serif); font-size: 30px; line-height: 1.3; opacity: 0; pointer-events: none; transition: opacity .4s; }
+    .mobile-menu { display: flex; flex-direction: column; justify-content: center; gap: 22px; position: fixed; inset: 0; z-index: 9; padding: 0 22px; background: var(--bg); font-weight: 700; font-size: 24px; line-height: 1.3; opacity: 0; pointer-events: none; transition: opacity .4s; }
     .menu-open .mobile-menu { opacity: 1; pointer-events: auto; }
     .menu-open { overflow: hidden; }
-    .projects { gap: 14px; }
-    .tile { min-height: 460px; }
+    .catalog { padding-top: 66px; }
+    .catalog .wrap { padding-top: 44px; padding-bottom: 32px; flex-direction: column; align-items: flex-start; }
+    .tile { padding: 20px 22px; }
     .about { grid-template-columns: 1fr; gap: 32px; }
     section { padding: 96px 0; }
     .label { margin-bottom: 40px; }
   }
   @media (max-width: 560px) {
-    h1 { font-size: clamp(42px, 12.5vw, 62px); }
-    .eyebrow { font-size: 12px; letter-spacing: .16em; margin-top: 24px; }
-    .hero .btn { margin-top: 44px; padding: 17px 30px; font-size: 12px; }
+    h1 { font-size: clamp(26px, 8.2vw, 38px); }
+    .eyebrow { font-size: 15px; margin-top: 22px; }
+    .hero .btn { margin-top: 44px; padding: 17px 30px; font-size: 14px; }
     header .wrap { gap: 8px; padding: 0 12px 0 18px; }
     .right { gap: 2px; }
-    .lang { flex-direction: column; gap: 0; height: 40px; font-size: 13px; letter-spacing: .08em; }
+    .lang { flex-direction: column; gap: 0; height: 40px; font-size: 13px; }
     .lang button { display: none; flex: none; height: 40px; width: 50px; padding: 0; }
     .lang button.on { display: block; order: -1; color: var(--nav); }
     .lang button.on::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 7px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
@@ -193,15 +200,15 @@
     .logo .sub { width: 118px; height: 6px; }
     .services { grid-template-columns: 1fr; }
     .service, .service + .service { padding: 28px 0; border-left: 0; }
-    .tile { width: 100%; min-height: 0; aspect-ratio: var(--ratio, 4 / 5); padding: 16px 18px; }
-    .tile .cap { flex-direction: column; gap: 6px; }
-    .tile .cap b { font-size: 22px; line-height: 1.15; }
-    .tile .cap span { font-size: 10px; }
+    .cats, .projects { grid-template-columns: 1fr; }
+    .cats .tile { height: 62vw; min-height: 240px; }
+    .projects .tile { width: 100%; height: auto; aspect-ratio: var(--ratio, 4 / 5); padding: 16px 18px; }
+    .tile b { font-size: 17px; }
     .steps { grid-template-columns: 1fr; border-left: 0; row-gap: 0; }
     .step { border-right: 0; border-top: 1px solid var(--line); padding: 30px 0; display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; }
-    .step .num { font-size: 40px; margin: 0; grid-row: span 2; }
+    .step .num { font-size: 32px; margin: 0; grid-row: span 2; }
     .stats { gap: 32px; }
-    .stats b { font-size: 38px; }
+    .stats b { font-size: 32px; }
     .about p { font-size: 16px; }
     .links { flex-direction: column; gap: 22px; }
     .g-top { padding: 8px 10px; }
@@ -266,7 +273,7 @@
         <button data-lang="pl">PL</button>
       </div>
       <button class="theme"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>
-      <a href="https://t.me/cosiness_des" target="_blank" rel="noopener" class="btn" data-i="cta.write"></a>
+      <a href="https://t.me/shishkin_des" target="_blank" rel="noopener" class="btn" data-i="cta.write"></a>
       <button class="burger" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
@@ -289,7 +296,7 @@
     <div class="wrap">
       <h1 class="reveal" data-i="hero.title"></h1>
       <div class="eyebrow reveal" data-i="hero.eyebrow"></div>
-      <div class="reveal"><a href="https://t.me/cosiness_des" target="_blank" rel="noopener" class="btn" data-i="cta.consult"></a></div>
+      <div class="reveal"><a href="https://t.me/shishkin_des" target="_blank" rel="noopener" class="btn" data-i="cta.consult"></a></div>
     </div>
   </div>
 
@@ -308,14 +315,12 @@
   <section id="projects">
     <div class="wrap">
       <div class="label reveal" data-i="nav.projects"></div>
-      <div class="projects">
-        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/house-stairs.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p1"></b><span data-i="p.priv"></span></div></a>
-        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/hallway.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p2"></b><span data-i="p.priv"></span></div></a>
-        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/multicook-1.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p3"></b><span data-i="p.comm"></span></div></a>
-        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/wardrobe.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p4"></b><span data-i="p.priv"></span></div></a>
-        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/multicook-2.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p5"></b><span data-i="p.comm"></span></div></a>
-        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener" class="tile reveal"><img src="img/landing.jpg" alt="" loading="lazy"><div class="cap"><b data-i="p6"></b><span data-i="p.priv"></span></div></a>
-      </div>
+    </div>
+    <div class="cats reveal">
+      <a href="#residential" class="tile"><img alt=""><b data-i="p.priv"></b></a>
+      <a href="#public" class="tile"><img alt=""><b data-i="p.comm"></b></a>
+    </div>
+    <div class="wrap">
       <p class="note" data-i="p.note"></p>
     </div>
   </section>
@@ -354,15 +359,23 @@
       <div class="label reveal" data-i="nav.contact"></div>
       <h2 class="reveal" data-i="contact.title"></h2>
       <div class="links reveal">
-        <a href="https://t.me/cosiness_des" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://t.me/shishkin_des" target="_blank" rel="noopener">Telegram</a>
         <a href="https://wa.me/380939325888" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.instagram.com/cosiness_des/" target="_blank" rel="noopener">Instagram</a>
-        <a>TikTok</a>
+        <a href="https://www.instagram.com/shishkin_des/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@shishkin.design" target="_blank" rel="noopener">TikTok</a>
         <a href="tel:+380939325888" data-i="contact.phone" title="+380 93 932 58 88"></a>
       </div>
     </div>
   </section>
 </main>
+
+<div class="catalog">
+  <div class="wrap">
+    <h2></h2>
+    <a class="other"></a>
+  </div>
+  <div class="projects"></div>
+</div>
 
 <dialog class="gallery">
   <div class="g-top"><span class="g-count"></span><button class="g-close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -377,7 +390,7 @@
   <div class="wrap">
     <span>© 2026 <span data-i="brand"></span></span>
     <span class="credit" data-i="footer.credit"></span>
-    <a href="#" data-i="footer.top"></a>
+    <a href="#" class="to-top" data-i="footer.top"></a>
   </div>
 </footer>
 
@@ -394,8 +407,8 @@
       's3.t': 'Технічні креслення', 's3.p': 'Повний комплект робочих креслень для будівельників і підрядників.',
       's4.t': 'Авторська реалізація', 's4.p': 'Ремонт, будівництво, авторський контроль, закупівля матеріалів, меблювання.',
       'p1': 'Будинок зі світлими сходами', 'p2': 'Передпокій', 'p3': 'Multi Cook, Тбілісі', 'p4': 'Гардеробна система', 'p5': 'Multi Cook, зал', 'p6': 'Хол другого поверху',
-      'p.priv': 'Приватний інтерʼєр', 'p.comm': 'Комерційний простір',
-      'p.note': 'Більше проєктів — в Instagram @cosiness_des',
+      'p.priv': 'Житлова архітектура та інтерʼєри', 'p.comm': 'Громадська архітектура та інтерʼєри',
+      'p.note': 'Більше проєктів — в Instagram @shishkin_des',
       'st1.t': 'Знайомство', 'st1.p': 'Обговорюємо спосіб життя, побажання та бюджет.',
       'st2.t': 'Концепція', 'st2.p': 'Планування, стиль, матеріали та візуалізації.',
       'st3.t': 'Креслення', 'st3.p': 'Детальний робочий проєкт для реалізації.',
@@ -417,8 +430,8 @@
       's3.t': 'Технические чертежи', 's3.p': 'Полный комплект рабочих чертежей для строителей и подрядчиков.',
       's4.t': 'Авторская реализация', 's4.p': 'Ремонт, строительство, авторский контроль, закупка материалов, меблирование.',
       'p1': 'Дом со светлой лестницей', 'p2': 'Прихожая', 'p3': 'Multi Cook, Тбилиси', 'p4': 'Гардеробная система', 'p5': 'Multi Cook, зал', 'p6': 'Холл второго этажа',
-      'p.priv': 'Частный интерьер', 'p.comm': 'Коммерческое пространство',
-      'p.note': 'Больше проектов — в Instagram @cosiness_des',
+      'p.priv': 'Жилая архитектура и интерьеры', 'p.comm': 'Общественная архитектура и интерьеры',
+      'p.note': 'Больше проектов — в Instagram @shishkin_des',
       'st1.t': 'Знакомство', 'st1.p': 'Обсуждаем образ жизни, пожелания и бюджет.',
       'st2.t': 'Концепция', 'st2.p': 'Планировка, стиль, материалы и визуализации.',
       'st3.t': 'Чертежи', 'st3.p': 'Детальный рабочий проект для реализации.',
@@ -440,8 +453,8 @@
       's3.t': 'Technical drawings', 's3.p': 'A complete set of working drawings for builders and contractors.',
       's4.t': 'Design-led build', 's4.p': 'Renovation, construction, design supervision, material procurement, furnishing.',
       'p1': 'House with a lit staircase', 'p2': 'Entrance hall', 'p3': 'Multi Cook, Tbilisi', 'p4': 'Wardrobe wall', 'p5': 'Multi Cook, sales floor', 'p6': 'Upstairs landing',
-      'p.priv': 'Private interior', 'p.comm': 'Commercial space',
-      'p.note': 'More projects on Instagram @cosiness_des',
+      'p.priv': 'Residential architecture and interiors', 'p.comm': 'Public architecture and interiors',
+      'p.note': 'More projects on Instagram @shishkin_des',
       'st1.t': 'Brief', 'st1.p': 'We talk about your lifestyle, wishes and budget.',
       'st2.t': 'Concept', 'st2.p': 'Layout, style, materials and visualisations.',
       'st3.t': 'Drawings', 'st3.p': 'A detailed working project ready to build.',
@@ -463,8 +476,8 @@
       's3.t': 'Rysunki techniczne', 's3.p': 'Komplet rysunków wykonawczych dla ekip budowlanych i podwykonawców.',
       's4.t': 'Autorska realizacja', 's4.p': 'Remont, budowa, nadzór autorski, zakup materiałów, umeblowanie.',
       'p1': 'Dom z podświetlanymi schodami', 'p2': 'Przedpokój', 'p3': 'Multi Cook, Tbilisi', 'p4': 'Zabudowa garderoby', 'p5': 'Multi Cook, sala sprzedaży', 'p6': 'Hol na piętrze',
-      'p.priv': 'Wnętrze prywatne', 'p.comm': 'Przestrzeń komercyjna',
-      'p.note': 'Więcej projektów na Instagramie @cosiness_des',
+      'p.priv': 'Architektura i wnętrza mieszkalne', 'p.comm': 'Architektura i wnętrza publiczne',
+      'p.note': 'Więcej projektów na Instagramie @shishkin_des',
       'st1.t': 'Rozmowa', 'st1.p': 'Omawiamy styl życia, oczekiwania i budżet.',
       'st2.t': 'Koncepcja', 'st2.p': 'Układ, styl, materiały i wizualizacje.',
       'st3.t': 'Rysunki', 'st3.p': 'Szczegółowy projekt wykonawczy gotowy do realizacji.',
@@ -481,25 +494,36 @@
   const QUERY = `*[_type == "project" && defined(cover.asset)] | order(order asc, _createdAt desc) {
     title, description, kind, "cover": cover.asset->url, "spot": cover.hotspot { x, y }, "gallery": gallery[].asset->url
   }`
+  const BUILTIN = [['house-stairs', 'p1'], ['hallway', 'p2'], ['multicook-1', 'p3', 'commercial'], ['wardrobe', 'p4'], ['multicook-2', 'p5', 'commercial'], ['landing', 'p6']]
+    .map(([file, key, kind = 'private']) => ({ kind, cover: `img/${file}.jpg`, title: Object.fromEntries(Object.keys(T).map(lang => [lang, T[lang][key]])) }))
+  const VIEWS = { '#residential': 'private', '#public': 'commercial' }
   let projects = []
   const text = field => field?.[document.documentElement.lang] || field?.uk || ''
-  const kind = project => T[document.documentElement.lang][project.kind === 'commercial' ? 'p.comm' : 'p.priv']
   const photo = (url, width) => `${url}?w=${width}&fit=max&auto=format`
-  const labelTiles = () => document.querySelectorAll('.projects .tile').forEach((tile, i) => {
-    if (!projects[i]) return
-    tile.querySelector('b').textContent = text(projects[i].title)
-    tile.querySelector('span').textContent = kind(projects[i])
-  })
+  const inView = kind => projects.filter(project => (project.kind === 'commercial' ? 'commercial' : 'private') === kind)
+  const labelView = () => {
+    const dict = T[document.documentElement.lang]
+    const kind = VIEWS[location.hash]
+    document.title = dict.title
+    if (!kind) return
+    const [name, other] = kind === 'private' ? [dict['p.priv'], dict['p.comm']] : [dict['p.comm'], dict['p.priv']]
+    document.title = `${name} — ${dict.brand}`
+    document.querySelector('.catalog h2').textContent = name
+    const link = document.querySelector('.other')
+    link.textContent = `${other}\u00a0→`
+    link.href = kind === 'private' ? '#public' : '#residential'
+    const shown = inView(kind)
+    document.querySelectorAll('.projects .tile').forEach((tile, i) => { tile.querySelector('b').textContent = text(shown[i].title) })
+  }
 
   const setLang = lang => {
     const dict = T[lang]
     document.documentElement.lang = lang
-    document.title = dict.title
     document.querySelectorAll('.theme').forEach(b => { b.ariaLabel = b.title = dict.theme })
     document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = dict[el.dataset.i] ?? '' })
     document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang))
     for (const k of ['close', 'prev', 'next']) document.querySelector('.g-' + k).ariaLabel = dict['g.' + k]
-    labelTiles()
+    labelView()
     localStorage.setItem('lang', lang)
   }
   setLang(T[localStorage.getItem('lang')] ? localStorage.getItem('lang') : 'uk')
@@ -587,31 +611,65 @@
     show(next)
   }, { passive: false })
 
+  const fillPhoto = (img, project, sizes) => {
+    img.sizes = sizes
+    img.srcset = [700, 1100, 1600, 2000].map(w => `${photo(project.cover, w)} ${w}w`).join(', ')
+    img.src = photo(project.cover, 1100)
+    if (project.spot) img.style.objectPosition = `${project.spot.x * 100}% ${project.spot.y * 100}%`
+  }
   const makeTile = project => {
     const tile = document.createElement('button')
     tile.className = 'tile reveal'
-    tile.innerHTML = '<img alt="" loading="lazy"><div class="cap"><b></b><span></span></div>'
-    const img = tile.querySelector('img')
-    img.sizes = '(max-width: 1240px) 100vw, 1240px'
-    img.srcset = [700, 1100, 1600].map(w => `${photo(project.cover, w)} ${w}w`).join(', ')
-    img.src = photo(project.cover, 1100)
+    tile.innerHTML = '<img alt="" loading="lazy"><b></b>'
+    fillPhoto(tile.querySelector('img'), project, '(max-width: 560px) 100vw, 50vw')
     const size = project.cover.match(/-(\d+)x(\d+)\./)
     if (size) tile.style.setProperty('--ratio', `${size[1]} / ${size[2]}`)
-    if (project.spot) img.style.objectPosition = `${project.spot.x * 100}% ${project.spot.y * 100}%`
     tile.addEventListener('click', () => openProject(project))
     return tile
   }
+  const renderView = () => {
+    const kind = VIEWS[location.hash]
+    document.body.classList.toggle('in-catalog', !!kind)
+    const tiles = kind ? inView(kind).map(makeTile) : []
+    document.querySelector('.projects').replaceChildren(...tiles)
+    labelView()
+    tiles.forEach(tile => io.observe(tile))
+  }
+  const renderProjects = list => {
+    projects = list
+    document.querySelectorAll('.cats .tile').forEach(tile => {
+      const first = inView(VIEWS[tile.hash])[0]
+      if (first) fillPhoto(tile.querySelector('img'), first, '(max-width: 560px) 100vw, 50vw')
+    })
+    renderView()
+  }
+
+  let homeY = 0
+  window.addEventListener('hashchange', () => {
+    const wasCatalog = document.body.classList.contains('in-catalog')
+    if (gallery.open) gallery.close()
+    if (!wasCatalog) homeY = scrollY
+    renderView()
+    if (VIEWS[location.hash]) return scrollTo({ top: 0, behavior: 'instant' })
+    if (!wasCatalog) return
+    const section = location.hash && document.getElementById(location.hash.slice(1))
+    if (section) section.scrollIntoView({ behavior: 'instant' })
+    else scrollTo({ top: homeY, behavior: 'instant' })
+  })
+  document.querySelector('.logo').addEventListener('click', () => { homeY = 0 })
+  document.querySelector('.to-top').addEventListener('click', e => {
+    e.preventDefault()
+    scrollTo({ top: 0 })
+  })
+
+  renderView()
   fetch(SANITY + encodeURIComponent(QUERY))
     .then(res => res.ok ? res.json() : Promise.reject(res.status))
-    .then(({ result }) => {
-      if (!result.length) return
-      projects = result
-      const tiles = projects.map(project => makeTile(project))
-      document.querySelector('.projects').replaceChildren(...tiles)
-      labelTiles()
-      tiles.forEach(tile => io.observe(tile))
+    .then(({ result }) => renderProjects(result.length ? result : BUILTIN))
+    .catch(error => {
+      console.warn('Projects API unavailable, showing built-in projects', error)
+      renderProjects(BUILTIN)
     })
-    .catch(error => console.warn('Projects API unavailable, showing built-in tiles', error))
 
   document.querySelector('.burger').addEventListener('click', () => document.body.classList.toggle('menu-open'))
   document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')))
